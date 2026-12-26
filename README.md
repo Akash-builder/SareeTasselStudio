@@ -4,9 +4,7 @@
 
 A Django-powered web application that connects customers with beautiful, handcrafted saree tassel designs. Browse products, explore customization options, submit design requests, and manage orders through one platform.
 
-
-
-🌐 **Live Demo:** [https://saree-tassel-studio.onrender.com](https://saree-tassel-studio.onrender.com)
+🌐 **Live Demo:** [Saree Tassel Studio](https://saree-tassel-studio.onrender.com)
 
 ---
 
@@ -20,44 +18,39 @@ It also provides administrative functionality to manage products, categories, cu
 
 ## 🚀 Key Features
 
-| Feature                   | Description                                        |
-| ------------------------- | -------------------------------------------------- |
-| 👤 User Authentication    | Registration, login, logout and profile management |
-| 🛍️ Product Catalog       | Browse saree tassels by category                   |
-| 🎨 Custom Design Requests | Submit personalized design requirements            |
-| 🛒 Shopping Cart          | Add, update and manage cart items                  |
-| 📦 Order Management       | Place orders and track order information           |
-| 💳 Online Payments        | Razorpay payment integration                       |
-| 🖼️ Profile Pictures      | Upload and manage profile images                   |
-| ⚙️ Admin Management       | Manage products and business operations            |
+| Feature | Description |
+|---|---|
+| 👤 User Authentication | Registration, login, logout and profile management |
+| 🛍️ Product Catalog | Browse saree tassels by category |
+| 🎨 Custom Design Requests | Submit personalized design requirements |
+| 🛒 Shopping Cart | Add, update and manage cart items |
+| 📦 Order Management | Place orders and track order information |
+| 💳 Online Payments | Razorpay payment integration |
+| 🖼️ Profile Pictures | Upload and manage profile images |
+| ⚙️ Admin Management | Manage products and business operations |
 
 ## 🧰 Technology Stack
 
 **Backend**
-
 - Python
 - Django
 
 **Frontend**
-
 - HTML5
 - CSS3
 - Django Templates
 
 **Database**
-
 - SQLite for local development
 - PostgreSQL (Neon) for production
 
 **Cloud & Deployment**
-
 - Render
 - Cloudinary
 - WhiteNoise
 - Gunicorn
 
 **Payment Integration**
-
 - Razorpay
 
 ## 🏗️ Project Structure
@@ -182,6 +175,37 @@ The application is deployed using:
 - **Static Files:** WhiteNoise
 
 🌐 **Live Application:** [https://saree-tassel-studio.onrender.com](https://saree-tassel-studio.onrender.com)
+
+### 📡 Website Availability Monitoring – UptimeRobot
+
+**UptimeRobot** is integrated into the deployment workflow to monitor the availability of the live application.
+
+It periodically sends HTTP requests to the deployed website to check whether the application is accessible.
+
+**Why UptimeRobot?**
+
+- **Availability Monitoring:** Checks whether the website is responding.
+- **Downtime Detection:** Identifies when the website becomes unavailable.
+- **Email Notifications:** Sends alerts when downtime or recovery is detected, when email alerts are configured.
+- **Uptime Tracking:** Maintains a record of website availability.
+
+**Monitoring Configuration:**
+
+| Setting | Configuration |
+|---|---|
+| Monitoring Service | UptimeRobot |
+| Monitor Type | HTTP(s) |
+| Website | https://saree-tassel-studio.onrender.com |
+| Monitoring Interval | 5 minutes |
+| Current Monitor Status | UP (at last check) |
+
+**Why is this useful with Render Free?**
+
+Render Free automatically spins down the web service after approximately 15 minutes of inactivity.
+
+UptimeRobot periodically checks the website. These requests may help keep the service active, but they do not guarantee that Render will remain awake continuously.
+
+UptimeRobot is primarily used for monitoring website availability and identifying downtime without manually checking the application.
 
 ## 🔐 Security
 
