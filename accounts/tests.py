@@ -8,6 +8,8 @@ from django.contrib.auth import get_user_model
 
 from .forms import RegistrationForm, ProfileUpdateForm
 
+from django.test import TestCase, Client, override_settings
+
 
 User = get_user_model()
 
@@ -314,6 +316,16 @@ class AccountsViewsTests(TestCase):
             reverse('customer_profile')
         )
 
+    @override_settings(
+        STORAGES={
+            'default': {
+                'BACKEND': 'django.core.files.storage.FileSystemStorage',
+            },
+            'staticfiles': {
+                'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+            },
+        }
+    )
     def test_remove_existing_profile_picture(self):
         self.client.force_login(self.user)
 

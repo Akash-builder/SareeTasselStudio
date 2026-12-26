@@ -1,13 +1,21 @@
 asgiref==3.14.0
 certifi==2026.11.20
 charset-normalizer==3.5.3
+cloudinary==1.49.0
+coverage==7.18.0
+dj-database-url==3.2.0
 Django==6.1.4
+django-cloudinary-storage @ git+https://github.com/klis87/django-cloudinary-storage.git@4d17f7db908c4fe4618ff9595fb1fb1c5c722fbe
+gunicorn==27.0.1
 idna==3.22
-mysqlclient==2.3.2
 pillow==13.0.0
+psycopg==3.3.11
+psycopg-binary==3.3.11
 python-dotenv==1.2.4
 razorpay==2.0.2
 requests==2.34.2
+six==1.17.0
 sqlparse==0.6.1
 tzdata==2026.6
 urllib3==2.8.1
+whitenoise==6.12.0
