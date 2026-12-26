@@ -1,0 +1,462 @@
+
+/* =========================================
+   SAREE TASSEL STUDIO
+   CUSTOM DESIGN REQUEST PAGE
+========================================= */
+
+.royal-design-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 65px 25px;
+    color: #35006F;
+    animation: designPageEnter 0.8s ease;
+}
+
+@keyframes designPageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.design-page-header {
+    text-align: center;
+    margin-bottom: 45px;
+    animation: designHeaderEnter 0.9s ease;
+}
+
+@keyframes designHeaderEnter {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.design-eyebrow {
+    display: inline-block;
+    color: #D4AF37;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.design-page-header h1 {
+    color: #35006F;
+    font-size: clamp(30px, 5vw, 45px);
+    font-weight: 800;
+    margin: 0 0 15px;
+}
+
+.design-page-header h1 span {
+    color: #F000D8;
+}
+
+.design-page-header p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #777;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   FORM CARD
+========================================= */
+
+.design-form-card {
+    background: #FFFFFF;
+    padding: 38px;
+    border: 1px solid #E9DFF2;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(53, 0, 111, 0.08);
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+    animation: designCardEnter 0.8s ease;
+}
+
+.design-form-card:hover {
+    transform: translateY(-5px);
+    border-color: #D4AF37;
+    box-shadow: 0 16px 40px rgba(53, 0, 111, 0.13);
+}
+
+@keyframes designCardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   FORM HEADING
+========================================= */
+
+.design-form-heading {
+    text-align: center;
+    margin-bottom: 35px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #EEE5F5;
+}
+
+.design-heading-icon {
+    display: inline-block;
+    color: #D4AF37;
+    font-size: 35px;
+    margin-bottom: 10px;
+    animation: designStar 3s ease-in-out infinite;
+}
+
+@keyframes designStar {
+    0%, 100% {
+        transform: rotate(0deg) scale(1);
+    }
+    50% {
+        transform: rotate(180deg) scale(1.2);
+    }
+}
+
+.design-form-heading h2 {
+    color: #35006F;
+    font-size: 23px;
+    font-weight: 800;
+    margin: 0 0 10px;
+}
+
+.design-form-heading p {
+    color: #999;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* =========================================
+   DJANGO FORM FIELDS
+========================================= */
+
+.design-form-fields p {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 24px;
+}
+
+.design-form-fields label {
+    color: #35006F;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.design-form-fields input:not([type="checkbox"]):not([type="radio"]),
+.design-form-fields select,
+.design-form-fields textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #DDD2E9;
+    border-radius: 9px;
+    background: #FBF8FF;
+    color: #35006F;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+}
+
+.design-form-fields input:hover,
+.design-form-fields select:hover,
+.design-form-fields textarea:hover {
+    border-color: #F000D8;
+}
+
+.design-form-fields input:focus,
+.design-form-fields select:focus,
+.design-form-fields textarea:focus {
+    border-color: #F000D8;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(240, 0, 216, 0.10);
+}
+
+.design-form-fields textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.design-form-fields input[type="file"] {
+    padding: 12px;
+    cursor: pointer;
+}
+
+.design-form-fields input[type="checkbox"],
+.design-form-fields input[type="radio"] {
+    accent-color: #F000D8;
+}
+
+.design-form-fields ul {
+    padding-left: 20px;
+    color: #C62828;
+    font-size: 12px;
+}
+
+.design-form-fields .helptext {
+    color: #888;
+    font-size: 11px;
+}
+
+/* Validation errors */
+.design-form-fields .errorlist {
+    color: #C62828;
+    background: #FFF0F0;
+    border-radius: 7px;
+    padding: 10px 25px;
+    font-size: 12px;
+}
+
+/* =========================================
+   FORM ACTIONS
+========================================= */
+
+.design-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #EEE5F5;
+}
+
+.design-submit-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 25px;
+    background: #35006F;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.design-submit-btn:hover {
+    background: #F000D8;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(240, 0, 216, 0.25);
+}
+
+.design-submit-btn span {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.design-submit-btn:hover span {
+    transform: translateX(7px);
+}
+
+.design-view-requests-link {
+    display: inline-block;
+    color: #35006F;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.design-view-requests-link:hover {
+    color: #F000D8;
+    transform: translateX(5px);
+}
+
+/* =========================================
+   INFORMATION NOTE
+========================================= */
+
+.design-info-note {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    margin-top: 30px;
+    color: #888;
+    font-size: 13px;
+}
+
+.design-info-note span {
+    color: #D4AF37;
+    animation: designStar 3s ease-in-out infinite;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .royal-design-page {
+        padding: 40px 16px;
+    }
+
+    .design-form-card {
+        padding: 25px;
+    }
+
+    .design-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .design-submit-btn {
+        width: 100%;
+    }
+
+    .design-view-requests-link {
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .design-form-card {
+        padding: 20px;
+    }
+
+    .design-form-heading h2 {
+        font-size: 20px;
+    }
+
+    .design-info-note {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .royal-design-page,
+    .design-page-header,
+    .design-form-card,
+    .design-heading-icon,
+    .design-info-note span {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ================================
+   HOVER EFFECTS
+================================ */
+
+/* Form card */
+.design-form-card {
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.design-form-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px rgba(53, 0, 111, 0.15);
+}
+
+/* Input fields */
+.design-form-fields input,
+.design-form-fields select,
+.design-form-fields textarea {
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                transform 0.3s ease;
+}
+
+.design-form-fields input:hover,
+.design-form-fields select:hover,
+.design-form-fields textarea:hover {
+    border-color: #F000D8;
+}
+
+/* Focus effect */
+.design-form-fields input:focus,
+.design-form-fields select:focus,
+.design-form-fields textarea:focus {
+    border-color: #F000D8;
+    box-shadow: 0 0 0 4px rgba(240, 0, 216, 0.12);
+    outline: none;
+}
+
+/* Submit button */
+.design-submit-btn {
+    transition: all 0.3s ease;
+}
+
+.design-submit-btn:hover {
+    background: #F000D8;
+    color: #FFFFFF;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(240, 0, 216, 0.3);
+}
+
+/* View requests link */
+.design-view-requests-link {
+    transition: all 0.3s ease;
+}
+
+.design-view-requests-link:hover {
+    color: #F000D8;
+    transform: translateX(5px);
+}
+
+/* Information note */
+.design-info-note {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.design-info-note:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(53, 0, 111, 0.08);
+}
+
+/* Accessibility: reduce motion */
+@media (prefers-reduced-motion: reduce) {
+    .design-form-card,
+    .design-form-fields input,
+    .design-form-fields select,
+    .design-form-fields textarea,
+    .design-submit-btn,
+    .design-view-requests-link,
+    .design-info-note {
+        transition: none;
+    }
+
+    .design-form-card:hover,
+    .design-submit-btn:hover,
+    .design-view-requests-link:hover,
+    .design-info-note:hover {
+        transform: none;
+    }
+}

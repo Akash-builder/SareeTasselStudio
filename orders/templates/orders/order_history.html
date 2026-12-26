@@ -1,0 +1,167 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Order History | Saree Tassel Studio{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'orders/css/order_history.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="royal-orders-page">
+
+    <!-- Page Header -->
+    <div class="orders-page-header">
+        <span class="orders-eyebrow">YOUR BOUTIQUE JOURNEY</span>
+        <h1>My Order <span>History</span></h1>
+        <p>Explore your handcrafted selections and track your orders.</p>
+    </div>
+
+    {% if orders %}
+
+        <div class="orders-list">
+
+            {% for order in orders %}
+
+                <article class="royal-order-card">
+
+                    <!-- Order Header -->
+                    <div class="order-card-header">
+
+                        <div>
+                            <span class="order-label">ORDER NUMBER</span>
+                            <h2>#{{ order.id }}</h2>
+                        </div>
+
+                        <div class="order-status">
+                            <span class="order-label">ORDER STATUS</span>
+                            <span class="status-badge status-{{ order.status|lower }}">
+                                {{ order.get_status_display }}
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <!-- Order Information -->
+                    <div class="order-information">
+
+                        <div class="order-info-item">
+                            <span>ORDER DATE</span>
+                            <strong>
+                                {{ order.created_at|date:"d M Y, h:i A" }}
+                            </strong>
+                        </div>
+
+                        <div class="order-info-item">
+                            <span>TOTAL AMOUNT</span>
+                            <strong class="order-total">
+                                ₹{{ order.total_amount|floatformat:2 }}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <!-- Products -->
+                    <div class="order-products-section">
+
+                        <h3>
+                            <span>✧</span> Ordered Products
+                        </h3>
+
+                        <div class="order-products-list">
+
+                            {% for item in order.items.all %}
+
+                                <div class="order-product-row">
+
+                                    <div class="order-product-details">
+                                        <strong>{{ item.product_name }}</strong>
+                                        <span>Quantity: {{ item.quantity }}</span>
+                                    </div>
+
+                                    <strong class="order-product-price">
+                                        ₹{{ item.subtotal|floatformat:2 }}
+                                    </strong>
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                    <!-- Order Actions -->
+                    <div class="order-card-footer">
+
+                        <div class="order-footer-note">
+                            <span>✧</span>
+                            Thank you for choosing handcrafted elegance.
+                        </div>
+
+                        {% if order.status == 'PENDING' or order.status == 'CONFIRMED' %}
+
+                            <form method="POST"
+                                  action="{% url 'orders:cancel_order' order.id %}"
+                                  class="cancel-order-form">
+
+                                {% csrf_token %}
+
+                                <a href="#"
+                                   class="cancel-order-link"
+                                   onclick="event.preventDefault(); this.closest('form').submit();">
+                                    Cancel Order
+                                </a>
+
+                            </form>
+
+                        {% endif %}
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <!-- Empty Order History -->
+        <div class="empty-orders">
+
+            <div class="empty-orders-icon">♡</div>
+
+            <span>YOUR JOURNEY STARTS HERE</span>
+
+            <h2>No Orders Yet</h2>
+
+            <p>
+                You haven't placed any orders yet.
+                Discover our handcrafted saree tassels
+                and start your collection today.
+            </p>
+
+            <a href="{% url 'products:product_list' %}">
+                Explore Our Collection →
+            </a>
+
+        </div>
+
+    {% endif %}
+
+    <!-- Continue Shopping -->
+    <div class="orders-continue-section">
+
+        <a href="{% url 'products:product_list' %}"
+           class="orders-continue-link">
+            ← Continue Shopping
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

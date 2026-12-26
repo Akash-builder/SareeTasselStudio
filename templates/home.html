@@ -1,0 +1,303 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Saree Tassel Studio | Elegance in Every Thread{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="home-hero">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">
+            ✦ HANDCRAFTED WITH LOVE ✦
+        </span>
+
+        <h1>
+            Every Saree Deserves
+            <span>A Beautiful Finish.</span>
+        </h1>
+
+        <p>
+            Discover exquisite handcrafted saree tassels,
+            thoughtfully designed to bring elegance,
+            tradition and beauty to every drape.
+        </p>
+
+        <div class="hero-actions">
+
+            <a href="{% url 'products:product_list' %}"
+               class="hero-btn primary-btn">
+                Explore Collection <span>→</span>
+            </a>
+
+            <a href="{% url 'register' %}"
+               class="hero-btn secondary-btn">
+                Join Our Studio
+            </a>
+
+        </div>
+
+        <div class="hero-caption">
+            <span>✦</span> Elegance in Every Thread <span>✦</span>
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img
+            src="https://images.unsplash.com/photo-1610030469983-98e550d6193c"
+            alt="Traditional Indian saree craftsmanship"
+        >
+
+        <div class="hero-image-caption">
+            <span>THE ART OF DETAIL</span>
+            <p>Tradition, beautifully handcrafted.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INTRODUCTION -->
+<section class="home-intro">
+
+    <span class="section-tag">OUR STORY</span>
+
+    <h2>
+        Where Tradition
+        <span>Meets Creativity</span>
+    </h2>
+
+    <p>
+        At Saree Tassel Studio, we believe that the smallest
+        details create the most beautiful impressions.
+        Our handcrafted tassels bring together traditional
+        artistry and modern creativity to give your sarees
+        a unique finishing touch.
+    </p>
+
+    <div class="intro-decoration">✦ ✧ ✦</div>
+
+</section>
+
+
+<!-- CATEGORIES -->
+<section class="home-categories">
+
+    <div class="section-heading">
+
+        <span class="section-tag">EXPLORE OUR WORLD</span>
+
+        <h2>Discover Our Collections</h2>
+
+        <p>
+            Find the perfect tassel style for every occasion.
+        </p>
+
+    </div>
+
+    <div class="category-grid">
+
+        <!-- Traditional -->
+        <article class="category-card traditional-card">
+
+            <div class="category-icon">✦</div>
+
+            <span class="category-number">01</span>
+
+            <h3>Traditional</h3>
+
+            <p>
+                Classic handcrafted designs inspired by
+                timeless Indian traditions.
+            </p>
+
+            <a href="{% url 'products:product_list' %}">
+                Explore Collection <span>→</span>
+            </a>
+
+        </article>
+
+
+        <!-- Bridal -->
+        <article class="category-card bridal-card">
+
+            <div class="category-icon">❀</div>
+
+            <span class="category-number">02</span>
+
+            <h3>Bridal</h3>
+
+            <p>
+                Elegant and beautiful details for your
+                most memorable occasions.
+            </p>
+
+            <a href="{% url 'products:product_list' %}">
+                Explore Collection <span>→</span>
+            </a>
+
+        </article>
+
+
+        <!-- Modern -->
+        <article class="category-card modern-card">
+
+            <div class="category-icon">◇</div>
+
+            <span class="category-number">03</span>
+
+            <h3>Modern</h3>
+
+            <p>
+                Contemporary styles that give your sarees
+                a distinctive finishing touch.
+            </p>
+
+            <a href="{% url 'products:product_list' %}">
+                Explore Collection <span>→</span>
+            </a>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- WHY CHOOSE US -->
+<section class="home-why">
+
+    <div class="why-content">
+
+        <span class="section-tag">THE STUDIO PROMISE</span>
+
+        <h2>
+            Made With Care.
+            <span>Finished With Elegance.</span>
+        </h2>
+
+        <p>
+            Every creation reflects attention to detail,
+            creativity and a passion for handcrafted beauty.
+            We believe every saree deserves something special.
+        </p>
+
+        <a href="{% url 'products:product_list' %}"
+           class="why-explore-link">
+            Discover Our Work →
+        </a>
+
+    </div>
+
+    <div class="why-features">
+
+        <div class="feature-item">
+
+            <span class="feature-icon">✿</span>
+
+            <div>
+                <h3>Handcrafted Designs</h3>
+                <p>
+                    Created with creativity and personal attention.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="feature-item">
+
+            <span class="feature-icon">✦</span>
+
+            <div>
+                <h3>Unique Collections</h3>
+                <p>
+                    Beautiful styles for traditional and modern sarees.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="feature-item">
+
+            <span class="feature-icon">♡</span>
+
+            <div>
+                <h3>Made With Love</h3>
+                <p>
+                    Every detail matters in every creation.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CUSTOM DESIGN BANNER -->
+<section class="home-custom">
+
+    <div class="custom-content">
+
+        <span class="section-tag">MADE JUST FOR YOU</span>
+
+        <h2>
+            Have A Design
+            <span>In Your Mind?</span>
+        </h2>
+
+        <p>
+            Share your ideas with us and let us help you
+            create a beautiful custom saree tassel design.
+        </p>
+
+        <a href="{% url 'design_requests:create_request' %}"
+           class="custom-design-btn">
+            Create Your Custom Design →
+        </a>
+
+    </div>
+
+    <div class="custom-decoration">
+        ✧
+    </div>
+
+</section>
+
+
+<!-- FINAL CALL TO ACTION -->
+<section class="home-cta">
+
+    <span>✦ YOUR STYLE, YOUR STORY ✦</span>
+
+    <h2>
+        Give Your Saree The
+        Perfect Finishing Touch.
+    </h2>
+
+    <p>
+        Explore our handcrafted collection and discover
+        the beauty of every little detail.
+    </p>
+
+    <a href="{% url 'products:product_list' %}"
+       class="cta-btn">
+        Explore Our Collection →
+    </a>
+
+</section>
+
+{% endblock %}

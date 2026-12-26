@@ -1,0 +1,499 @@
+
+/* =========================================
+   SAREE TASSEL STUDIO - ORDER SUCCESS
+   Royal Boutique Theme
+========================================= */
+
+.royal-success-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 65px 25px;
+    color: #35006F;
+    animation: successPageEnter 0.8s ease;
+}
+
+@keyframes successPageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   SUCCESS HEADER
+========================================= */
+
+.success-header {
+    text-align: center;
+    margin-bottom: 45px;
+    animation: successHeaderEnter 0.9s ease;
+}
+
+@keyframes successHeaderEnter {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.success-checkmark {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    background: #35006F;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 25px rgba(53, 0, 111, 0.2);
+    animation: checkmarkPop 0.7s ease;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.success-checkmark span {
+    color: #FFFFFF;
+    font-size: 42px;
+    font-weight: 800;
+}
+
+.success-checkmark:hover {
+    transform: scale(1.12) rotate(8deg);
+    box-shadow: 0 12px 30px rgba(240, 0, 216, 0.25);
+}
+
+@keyframes checkmarkPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    70% {
+        transform: scale(1.15);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.success-eyebrow {
+    color: #D4AF37;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.success-header h1 {
+    color: #35006F;
+    font-size: clamp(30px, 5vw, 45px);
+    font-weight: 800;
+    margin: 15px 0;
+}
+
+.success-header h1 span {
+    color: #F000D8;
+}
+
+.success-header p {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #777;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   MAIN ORDER CARD
+========================================= */
+
+.success-order-card {
+    background: #FFFFFF;
+    border: 1px solid #E9DFF2;
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 8px 30px rgba(53, 0, 111, 0.08);
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+    animation: successCardEnter 0.8s ease;
+}
+
+.success-order-card:hover {
+    transform: translateY(-5px);
+    border-color: #D4AF37;
+    box-shadow: 0 16px 40px rgba(53, 0, 111, 0.13);
+}
+
+@keyframes successCardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   CARD HEADING
+========================================= */
+
+.success-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #EEE5F5;
+}
+
+.success-card-heading h2 {
+    color: #35006F;
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.success-order-id {
+    color: #F000D8;
+    background: #FFF0FD;
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: transform 0.3s ease;
+}
+
+.success-order-id:hover {
+    transform: scale(1.08);
+}
+
+/* =========================================
+   ORDER DETAILS GRID
+========================================= */
+
+.success-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    padding: 28px 0;
+}
+
+.success-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    transition: transform 0.3s ease;
+}
+
+.success-detail-item:hover {
+    transform: translateX(5px);
+}
+
+.success-detail-item span,
+.payment-details-grid span {
+    color: #999;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.success-detail-item strong {
+    color: #35006F;
+    font-size: 15px;
+}
+
+.success-detail-item .success-amount {
+    color: #F000D8;
+    font-size: 21px;
+}
+
+.success-status {
+    display: inline-block;
+}
+
+/* =========================================
+   COMMON SECTION STYLING
+========================================= */
+
+.success-section {
+    padding: 25px 0;
+    border-top: 1px solid #EEE5F5;
+}
+
+.success-section h3 {
+    color: #35006F;
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0 0 22px;
+}
+
+.success-section h3 span {
+    color: #D4AF37;
+    display: inline-block;
+    margin-right: 5px;
+    transition: transform 0.4s ease;
+}
+
+.success-section:hover h3 span {
+    transform: rotate(180deg);
+}
+
+/* =========================================
+   PAYMENT INFORMATION
+========================================= */
+
+.payment-details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    background: #FBF8FF;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.payment-details-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    transition: transform 0.3s ease;
+}
+
+.payment-details-grid > div:hover {
+    transform: translateY(-4px);
+}
+
+.payment-details-grid strong {
+    color: #35006F;
+    font-size: 14px;
+}
+
+.payment-message {
+    margin: 18px 0 0;
+    padding: 13px 16px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.payment-pending {
+    color: #8A5A00;
+    background: #FFF3CD;
+}
+
+.payment-paid {
+    color: #155724;
+    background: #D4EDDA;
+}
+
+.payment-failed {
+    color: #721C24;
+    background: #F8D7DA;
+}
+
+/* =========================================
+   ORDERED PRODUCTS
+========================================= */
+
+.success-products-list {
+    display: flex;
+    flex-direction: column;
+    background: #FBF8FF;
+    padding: 10px 20px;
+    border-radius: 12px;
+}
+
+.success-product-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid #E9DFF2;
+    transition: padding 0.3s ease;
+}
+
+.success-product-row:last-child {
+    border-bottom: none;
+}
+
+.success-product-row:hover {
+    padding-left: 9px;
+}
+
+.success-product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.success-product-info strong {
+    color: #35006F;
+    font-size: 14px;
+}
+
+.success-product-info span {
+    color: #888;
+    font-size: 12px;
+}
+
+.success-product-subtotal {
+    color: #35006F;
+    font-size: 14px;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.success-product-row:hover .success-product-subtotal {
+    color: #F000D8;
+}
+
+/* =========================================
+   FINAL TOTAL
+========================================= */
+
+.success-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 23px 0 5px;
+    border-top: 1px solid #EEE5F5;
+}
+
+.success-total-row span {
+    color: #35006F;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.success-total-row strong {
+    color: #F000D8;
+    font-size: 25px;
+    font-weight: 800;
+    transition: transform 0.3s ease;
+}
+
+.success-total-row strong:hover {
+    transform: scale(1.08);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.success-footer {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.success-footer p {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.success-shopping-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 30px;
+    background: #35006F;
+    color: #FFFFFF;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    transition: background 0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.success-shopping-btn:hover {
+    color: #FFFFFF;
+    background: #F000D8;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(240, 0, 216, 0.25);
+}
+
+.success-shopping-btn span {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.success-shopping-btn:hover span {
+    transform: translateX(7px);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .royal-success-page {
+        padding: 40px 16px;
+    }
+
+    .success-order-card {
+        padding: 22px;
+    }
+
+    .payment-details-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .success-details-grid {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .success-card-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .success-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .success-product-row {
+        align-items: flex-start;
+    }
+
+    .success-total-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .success-shopping-btn {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .royal-success-page,
+    .success-header,
+    .success-checkmark,
+    .success-order-card {
+        animation: none !important;
+        transition: none !important;
+    }
+}

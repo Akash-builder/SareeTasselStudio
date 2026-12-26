@@ -1,0 +1,139 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Complete Payment | Saree Tassel Studio{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'payments/css/razorpay_checkout.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="payment-page">
+
+    <div class="payment-container">
+
+        <div class="payment-icon">✦</div>
+
+        <p class="payment-subtitle">SECURE CHECKOUT</p>
+
+        <h2>Complete Your Payment</h2>
+
+        <p class="payment-description">
+            You're just one step away from completing your order.
+        </p>
+
+        <div class="payment-order-card">
+
+            <div class="payment-detail">
+                <span>Order Number</span>
+                <strong>#{{ order.id }}</strong>
+            </div>
+
+            <div class="payment-divider"></div>
+
+            <div class="payment-amount">
+                <span>Total Amount</span>
+                <strong>₹{{ payment.amount }}</strong>
+            </div>
+
+        </div>
+
+        <div class="payment-security">
+            <span>🔒</span>
+            <p>
+                You will be redirected to Razorpay's secure payment window.
+            </p>
+        </div>
+
+        <button type="button" id="pay-button" class="pay-button">
+            Pay ₹{{ payment.amount }} Now
+            <span>→</span>
+        </button>
+
+        <p id="payment-message" class="payment-message" role="status" aria-live="polite"></p>
+
+        <p class="payment-footer">
+            Thank you for choosing Saree Tassel Studio.
+        </p>
+
+        <form
+            id="payment-verification-form"
+            method="POST"
+            action="{% url 'payments:verify_payment' %}"
+            style="display: none;"
+        >
+            {% csrf_token %}
+
+            <input type="hidden" name="razorpay_order_id" id="razorpay_order_id">
+            <input type="hidden" name="razorpay_payment_id" id="razorpay_payment_id">
+            <input type="hidden" name="razorpay_signature" id="razorpay_signature">
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+    const message = document.getElementById("payment-message");
+    const payButton = document.getElementById("pay-button");
+
+    const options = {
+        key: "{{ razorpay_key_id|escapejs }}",
+
+        amount: "{{ razorpay_order.amount }}",
+        currency: "{{ razorpay_order.currency|escapejs }}",
+
+        name: "Saree Tassel Studio",
+        description: "Payment for Order #{{ order.id }}",
+
+        order_id: "{{ razorpay_order.id|escapejs }}",
+
+        handler: function (response) {
+            document.getElementById("razorpay_order_id").value =
+                response.razorpay_order_id;
+
+            document.getElementById("razorpay_payment_id").value =
+                response.razorpay_payment_id;
+
+            document.getElementById("razorpay_signature").value =
+                response.razorpay_signature;
+
+            document.getElementById("payment-verification-form").submit();
+        },
+
+        modal: {
+            ondismiss: function () {
+                message.textContent =
+                    "Payment window closed. Your payment is still pending.";
+
+                payButton.disabled = false;
+            }
+        },
+
+        theme: {
+            color: "#35006F"
+        }
+    };
+
+    const razorpay = new Razorpay(options);
+
+    razorpay.on("payment.failed", function (response) {
+        message.textContent =
+            "Payment failed. Please try again.";
+
+        payButton.disabled = false;
+    });
+
+    payButton.onclick = function () {
+        message.textContent = "";
+        payButton.disabled = true;
+        razorpay.open();
+    };
+</script>
+
+{% endblock %}

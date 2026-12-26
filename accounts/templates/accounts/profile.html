@@ -1,0 +1,186 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Profile | Saree Tassel Studio{% endblock %}
+
+{% block site_header %}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="luxury-dashboard profile-dashboard">
+
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+
+        <div class="sidebar-brand">
+            <h2>Saree Tassel</h2>
+            <span>STUDIO</span>
+        </div>
+
+        <nav class="sidebar-navigation">
+
+            <a href="{% url 'home' %}">
+                <span>⌂</span> Home
+            </a>
+
+            <a href="{% url 'customer_dashboard' %}">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{% url 'products:product_list' %}">
+                <span>✧</span> My Collection
+            </a>
+
+            <a href="{% url 'customer_profile' %}" class="active">
+                <span>♙</span> My Profile
+            </a>
+
+            <a href="{% url 'change_password' %}">
+                <span>🔒</span> Change Password
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Handcrafted with love</p>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-content">
+
+        <div class="dashboard-topbar">
+            <div>
+                <span class="dashboard-label">ACCOUNT SETTINGS</span>
+                <h2>My Profile</h2>
+            </div>
+
+            <div class="profile-topbar-user">
+                <span>Welcome, {{ request.user.first_name|default:request.user.username }}</span>
+            </div>
+        </div>
+
+        <!-- Profile Heading -->
+        <section class="dashboard-hero profile-hero">
+
+            <div>
+                <span class="hero-label">YOUR PERSONAL SPACE</span>
+                <h1>Welcome to Your Profile</h1>
+                <p>
+                    Manage your personal information and account details
+                    in one place.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Profile Card -->
+        <section class="dashboard-panel profile-main-panel">
+
+            <div class="profile-main-header">
+
+                <div class="profile-avatar profile-large-avatar">
+                    {% if request.user.profile_picture %}
+                        <img
+                            src="{{ request.user.profile_picture.url }}"
+                            alt="Customer Profile Picture"
+                            class="profile-image"
+                        >
+                    {% else %}
+                        {{ request.user.first_name|first|upper|default:"U" }}
+                    {% endif %}
+                </div>
+
+                <div class="profile-main-identity">
+                    <h2>
+                        {{ request.user.first_name }}
+                        {{ request.user.last_name }}
+                    </h2>
+
+                    <p>@{{ request.user.username }}</p>
+                    <span class="profile-member-label">
+                        STUDIO MEMBER
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="profile-section-heading">
+                <span>PERSONAL INFORMATION</span>
+                <h3>Account Details</h3>
+            </div>
+
+            <div class="profile-details profile-details-grid">
+
+                <div class="detail-item">
+                    <span>First Name</span>
+                    <strong>{{ request.user.first_name|default:"Not provided" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Last Name</span>
+                    <strong>{{ request.user.last_name|default:"Not provided" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Email Address</span>
+                    <strong>{{ request.user.email|default:"Not provided" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Phone Number</span>
+                    <strong>{{ request.user.phone_number|default:"Not provided" }}</strong>
+                </div>
+
+            </div>
+
+            <!-- Profile Actions -->
+            <div class="profile-section-heading">
+                <span>ACCOUNT MANAGEMENT</span>
+                <h3>Manage Your Account</h3>
+            </div>
+
+            <div class="profile-actions">
+    <a href="{% url 'edit_profile' %}" class="account-action-btn">
+        Edit Profile
+    </a>
+
+    <a href="{% url 'change_password' %}" class="account-action-btn">
+        Change Password
+    </a>
+
+    {% if user.profile_picture %}
+        <form method="POST" action="{% url 'remove_profile_picture' %}">
+            {% csrf_token %}
+            <a href="#" class="account-action-btn remove-action"
+               onclick="event.preventDefault(); this.closest('form').submit();">
+                Remove Profile Picture
+            </a>
+        </form>
+    {% endif %}
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="account-action-btn logout-action">
+            Logout
+        </button>
+    </form>
+</div>
+
+            
+
+        </section>
+
+        <!-- Footer -->
+
+    </main>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,819 @@
+
+/* =========================================
+   SAREE TASSEL STUDIO
+   ROYAL BOUTIQUE - PRODUCT COLLECTION
+========================================= */
+
+.royal-products-page {
+    --royal-purple: #35006F;
+    --royal-pink: #F000D8;
+    --royal-gold: #D4AF37;
+    --royal-white: #FFFFFF;
+    --royal-light: #FBF8FF;
+    --royal-text: #62566D;
+
+    background: var(--royal-light);
+    color: var(--royal-purple);
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.products-hero {
+    min-height: 440px;
+    padding: 75px 9%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 85% 25%,
+            rgba(240, 0, 216, 0.25),
+            transparent 30%),
+        linear-gradient(
+            120deg,
+            #210044,
+            #35006F 55%,
+            #65008F
+        );
+
+    color: var(--royal-white);
+}
+
+.products-hero::before,
+.products-hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.products-hero::before {
+    width: 350px;
+    height: 350px;
+    right: 8%;
+    top: 40px;
+    animation: royalRotate 30s linear infinite;
+}
+
+.products-hero::after {
+    width: 260px;
+    height: 260px;
+    right: 11%;
+    top: 85px;
+    border-style: dashed;
+    animation: royalRotate 20s linear infinite reverse;
+}
+
+.products-hero-content {
+    max-width: 700px;
+    position: relative;
+    z-index: 2;
+    animation: royalSlideIn 0.9s ease both;
+}
+
+.products-eyebrow {
+    color: var(--royal-gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.products-hero h1 {
+    margin: 22px 0;
+    color: var(--royal-white);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 57px);
+    line-height: 1.25;
+}
+
+.products-hero h1 span {
+    display: block;
+    color: var(--royal-pink);
+}
+
+.products-hero p {
+    max-width: 520px;
+    color: #EADFF4;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.hero-shop-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 25px;
+    padding: 15px 28px;
+    border: 1px solid var(--royal-gold);
+    border-radius: 35px;
+    background: var(--royal-pink);
+    color: var(--royal-white);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.35s ease;
+}
+
+.hero-shop-btn:hover {
+    background: var(--royal-gold);
+    color: var(--royal-purple);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(240, 0, 216, 0.25);
+}
+
+.hero-shop-btn span {
+    font-size: 20px;
+}
+
+/* =========================================
+   COLLECTION INTRODUCTION
+========================================= */
+
+.collection-intro {
+    padding: 65px 20px 30px;
+    text-align: center;
+}
+
+.collection-label {
+    color: var(--royal-gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.collection-intro h2 {
+    margin: 15px 0;
+    color: var(--royal-purple);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(29px, 4vw, 38px);
+}
+
+.collection-intro p {
+    max-width: 600px;
+    margin: auto;
+    color: var(--royal-text);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   SEARCH AND FILTER TOOLBAR
+========================================= */
+
+.product-toolbar {
+    max-width: 1250px;
+    margin: 25px auto 45px;
+    padding: 0 25px;
+}
+
+.product-filter {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid #EEE5F5;
+    border-radius: 15px;
+    background: var(--royal-white);
+    box-shadow: 0 8px 25px rgba(53, 0, 111, 0.06);
+}
+
+.product-search-box {
+    flex: 1;
+    min-width: 180px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 15px;
+    border: 1px solid #E8DDED;
+    border-radius: 9px;
+    background: #FCF9FF;
+}
+
+.search-icon {
+    color: var(--royal-pink);
+    font-size: 25px;
+}
+
+.product-search-box input {
+    width: 100%;
+    height: 47px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--royal-purple);
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.product-search-box input::placeholder {
+    color: #A59AAD;
+}
+
+.product-category-filter {
+    min-width: 180px;
+}
+
+.product-category-filter select {
+    width: 100%;
+    height: 47px;
+    padding: 0 13px;
+    border: 1px solid #E8DDED;
+    border-radius: 9px;
+    background: #FCF9FF;
+    color: var(--royal-purple);
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+}
+
+.product-search-box:focus-within,
+.product-category-filter select:focus {
+    border-color: var(--royal-pink);
+    box-shadow: 0 0 0 3px rgba(240, 0, 216, 0.09);
+}
+
+.filter-search-btn {
+    height: 47px;
+    padding: 0 25px;
+    border: none;
+    border-radius: 9px;
+    background: var(--royal-purple);
+    color: var(--royal-white);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.filter-search-btn:hover {
+    background: var(--royal-pink);
+    transform: translateY(-2px);
+}
+
+.clear-filter-btn {
+    color: var(--royal-pink);
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.clear-filter-btn:hover {
+    color: var(--royal-purple);
+}
+
+/* =========================================
+   PRODUCT DISPLAY
+========================================= */
+
+.products-display {
+    max-width: 1400px;
+    margin: auto;
+    padding: 10px 7% 70px;
+}
+
+.products-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.products-section-heading > div > span {
+    color: var(--royal-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.products-section-heading h2 {
+    margin-top: 8px;
+    color: var(--royal-purple);
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+}
+
+/* =========================================
+   PRODUCT GRID
+========================================= */
+
+.royal-product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+/* =========================================
+   PRODUCT CARD
+========================================= */
+
+.royal-product-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #EEE5F5;
+    border-radius: 17px;
+    background: var(--royal-white);
+    box-shadow: 0 8px 25px rgba(53, 0, 111, 0.05);
+    animation: royalCardAppear 0.7s ease both;
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.royal-product-card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.royal-product-card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.royal-product-card:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.royal-product-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--royal-pink);
+    box-shadow: 0 20px 40px rgba(53, 0, 111, 0.14);
+}
+
+/* =========================================
+   PRODUCT IMAGE
+========================================= */
+
+.royal-product-image {
+    height: 260px;
+    position: relative;
+    overflow: hidden;
+    background: #F4EAFB;
+}
+
+.royal-product-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.royal-product-card:hover .royal-product-image img {
+    transform: scale(1.09);
+}
+
+.royal-no-image {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #F8EDFF, #FCE8FA);
+    color: var(--royal-purple);
+}
+
+.royal-no-image span {
+    color: var(--royal-pink);
+    font-size: 48px;
+}
+
+.royal-no-image p {
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+/* CATEGORY BADGE */
+
+.product-category-badge {
+    position: absolute;
+    top: 16px;
+    left: 15px;
+    padding: 7px 14px;
+    border: 1px solid rgba(212, 175, 55, 0.7);
+    border-radius: 20px;
+    background: var(--royal-purple);
+    color: var(--royal-white);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* QUICK VIEW */
+
+.quick-view-link {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    width: max-content;
+    padding: 10px 20px;
+    border-radius: 25px;
+    background: var(--royal-white);
+    color: var(--royal-purple);
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    opacity: 0;
+    transform: translate(-50%, 15px);
+    transition: all 0.35s ease;
+}
+
+.royal-product-card:hover .quick-view-link {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.quick-view-link:hover {
+    background: var(--royal-pink);
+    color: var(--royal-white);
+}
+
+/* =========================================
+   PRODUCT INFORMATION
+========================================= */
+
+.royal-product-info {
+    padding: 22px;
+}
+
+.royal-product-category {
+    margin-bottom: 7px;
+    color: var(--royal-pink);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.royal-product-info h3 {
+    margin: 0 0 10px;
+    color: var(--royal-purple);
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+}
+
+.royal-product-description {
+    min-height: 43px;
+    margin-bottom: 18px;
+    color: var(--royal-text);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.royal-product-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 0;
+    border-top: 1px solid #F0E8F5;
+}
+
+.royal-product-price span {
+    color: #9A8FA1;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.royal-product-price h4 {
+    margin: 5px 0 0;
+    color: var(--royal-purple);
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+}
+
+.product-details-link {
+    padding: 9px 15px;
+    border: 1px solid var(--royal-gold);
+    border-radius: 7px;
+    color: var(--royal-purple);
+    font-size: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.product-details-link:hover {
+    background: var(--royal-gold);
+    color: var(--royal-purple);
+}
+
+/* =========================================
+   ADD TO CART
+========================================= */
+
+.royal-add-cart-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.royal-add-cart-form input {
+    width: 65px;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #E8DDED;
+    border-radius: 8px;
+    color: var(--royal-purple);
+    text-align: center;
+    outline: none;
+}
+
+.royal-add-cart-form input:focus {
+    border-color: var(--royal-pink);
+    box-shadow: 0 0 0 3px rgba(240, 0, 216, 0.08);
+}
+
+.royal-add-cart-form button {
+    flex: 1;
+    padding: 11px 10px;
+    border: none;
+    border-radius: 8px;
+    background: var(--royal-purple);
+    color: var(--royal-white);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.royal-add-cart-form button span {
+    margin-right: 7px;
+    color: var(--royal-pink);
+    font-size: 16px;
+}
+
+.royal-add-cart-form button:hover {
+    background: var(--royal-pink);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(240, 0, 216, 0.2);
+}
+
+.royal-add-cart-form button:hover span {
+    color: var(--royal-white);
+}
+
+/* =========================================
+   EMPTY PRODUCT STATE
+========================================= */
+
+.products-empty-state {
+    grid-column: 1 / -1;
+    padding: 65px 25px;
+    border: 1px dashed #D9C5E8;
+    border-radius: 17px;
+    background: var(--royal-white);
+    text-align: center;
+}
+
+.products-empty-state > span {
+    color: var(--royal-pink);
+    font-size: 45px;
+}
+
+.products-empty-state h3 {
+    margin: 15px 0;
+    color: var(--royal-purple);
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+}
+
+.products-empty-state p {
+    max-width: 480px;
+    margin: 0 auto 20px;
+    color: var(--royal-text);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.products-empty-state a {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 25px;
+    background: var(--royal-purple);
+    color: var(--royal-white);
+    font-size: 12px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.products-empty-state a:hover {
+    background: var(--royal-pink);
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   CUSTOM DESIGN BANNER
+========================================= */
+
+.custom-design-banner {
+    margin: 10px 7% 75px;
+    padding: 40px 45px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    border-radius: 18px;
+    background: linear-gradient(
+        110deg,
+        #35006F,
+        #56008B,
+        #75008E
+    );
+    color: var(--royal-white);
+    box-shadow: 0 12px 30px rgba(53, 0, 111, 0.13);
+}
+
+.custom-design-banner > div > span {
+    color: var(--royal-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.custom-design-banner h2 {
+    margin: 12px 0;
+    color: var(--royal-white);
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+}
+
+.custom-design-banner p {
+    margin: 0;
+    color: #EADFF4;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.custom-design-banner > a {
+    flex-shrink: 0;
+    padding: 14px 23px;
+    border-radius: 8px;
+    background: var(--royal-pink);
+    color: var(--royal-white);
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.35s ease;
+}
+
+.custom-design-banner > a:hover {
+    background: var(--royal-gold);
+    color: var(--royal-purple);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(240, 0, 216, 0.2);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes royalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes royalCardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes royalRotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1050px) {
+    .royal-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .products-display {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .product-filter {
+        flex-wrap: wrap;
+    }
+
+    .product-search-box {
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 700px) {
+    .products-hero {
+        min-height: 370px;
+        padding: 55px 25px;
+    }
+
+    .products-hero::before {
+        width: 220px;
+        height: 220px;
+        right: -80px;
+    }
+
+    .products-hero::after {
+        width: 160px;
+        height: 160px;
+        right: -50px;
+    }
+
+    .collection-intro {
+        padding-top: 45px;
+    }
+
+    .product-filter {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .product-search-box,
+    .product-category-filter {
+        width: 100%;
+        flex-basis: auto;
+    }
+
+    .filter-search-btn {
+        width: 100%;
+    }
+
+    .clear-filter-btn {
+        text-align: center;
+    }
+
+    .royal-product-grid {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+        margin: auto;
+    }
+
+    .products-display {
+        padding: 10px 20px 45px;
+    }
+
+    .products-section-heading h2 {
+        font-size: 27px;
+    }
+
+    .custom-design-banner {
+        margin: 10px 20px 45px;
+        padding: 30px 23px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .custom-design-banner h2 {
+        font-size: 24px;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .royal-products-page *,
+    .royal-products-page *::before,
+    .royal-products-page *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .quick-view-link {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}

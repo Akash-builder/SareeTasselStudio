@@ -1,0 +1,82 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Edit Profile | Saree Tassel Studio{% endblock %}
+
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="luxury-dashboard edit-profile-page">
+
+    <main class="dashboard-content">
+
+        <section class="edit-profile-wrapper">
+
+            <div class="edit-profile-heading">
+                <p class="eyebrow">ACCOUNT MANAGEMENT</p>
+                <h1>Edit Your Profile</h1>
+                <p>Keep your personal information up to date.</p>
+            </div>
+
+            <section class="edit-profile-card">
+
+                <div class="edit-profile-card-header">
+                    <h2>Personal Information</h2>
+                    <p>Update your details below.</p>
+                </div>
+                
+
+                <form method="POST"
+                      enctype="multipart/form-data"
+                      class="edit-profile-form">
+
+                    {% csrf_token %}
+
+                    <!-- Current Profile Picture -->
+<div class="current-profile-picture">
+
+    <label>Current Profile Picture</label>
+
+    {% if user.profile_picture %}
+        <img src="{{ user.profile_picture.url }}"
+             alt="Current Profile Picture"
+             class="edit-profile-avatar">
+    {% else %}
+        <div class="no-profile-picture">
+            No Profile Picture Uploaded
+        </div>
+    {% endif %}
+
+</div>
+
+                    {{ form.as_p }}
+
+                    <div class="edit-profile-actions">
+
+                        <button type="submit" class="account-action-btn">
+                            Save Changes
+                        </button>
+
+                        <a href="{% url 'customer_profile' %}"
+                           class="account-action-btn">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}

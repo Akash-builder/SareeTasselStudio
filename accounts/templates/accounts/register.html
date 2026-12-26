@@ -1,0 +1,100 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Create Account | Saree Tassel Studio{% endblock %}
+
+{% block site_header %}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="signup-page">
+
+    <div class="signup-decoration signup-circle-one"></div>
+    <div class="signup-decoration signup-circle-two"></div>
+    <div class="signup-decoration signup-circle-three"></div>
+
+    <div class="signup-card">
+
+        <div class="signup-heading">
+
+            <div class="signup-logo">S</div>
+
+            <span class="signup-tag">WELCOME TO OUR STUDIO</span>
+
+            <h1>Create Something <span>Beautiful.</span></h1>
+
+            <p>
+                Join our community and discover the beauty
+                of handcrafted saree tassels.
+            </p>
+
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="signup-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" class="signup-form">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="signup-error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="signup-field">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="signup-help">
+                            {{ field.help_text|safe }}
+                        </small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <small class="signup-field-error">
+                            {{ error }}
+                        </small>
+                    {% endfor %}
+
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="signup-submit">
+                Create My Account
+                <span>✦</span>
+            </button>
+
+        </form>
+
+        <div class="signup-login">
+            Already a member?
+            <a href="{% url 'login' %}">Sign In</a>
+        </div>
+
+        <div class="signup-bottom">
+            MADE WITH LOVE <span>♥</span> DESIGNED WITH ELEGANCE
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

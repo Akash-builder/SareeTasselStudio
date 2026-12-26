@@ -1,0 +1,140 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Request Details | Saree Tassel Studio{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'design_requests/css/request_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="royal-request-detail-page">
+
+    <!-- Page Header -->
+    <div class="request-detail-header">
+        <span class="detail-eyebrow">YOUR CUSTOM CREATION</span>
+        <h1>Design Request Details</h1>
+        <p>Explore your submitted design specifications and track progress.</p>
+    </div>
+
+    <div class="request-detail-card">
+
+        <!-- Request Title -->
+        <div class="detail-card-header">
+            <div>
+                <span class="detail-label">CUSTOM DESIGN REQUEST</span>
+                <h2>{{ design_request.title }}</h2>
+            </div>
+
+            <span class="detail-status status-{{ design_request.status|lower }}">
+                {{ design_request.get_status_display }}
+            </span>
+        </div>
+
+        <!-- Design Information -->
+        <div class="detail-section">
+            <h3>Design Specifications</h3>
+
+            <div class="detail-description">
+                <span class="detail-field-label">Description</span>
+                <p>{{ design_request.description }}</p>
+            </div>
+
+            <div class="detail-info-grid">
+
+                <div class="detail-info-item">
+                    <span class="detail-field-label">Preferred Colors</span>
+                    <p>{{ design_request.color_preferences }}</p>
+                </div>
+
+                <div class="detail-info-item">
+                    <span class="detail-field-label">Preferred Materials</span>
+                    <p>{{ design_request.material_preferences }}</p>
+                </div>
+
+                <div class="detail-info-item">
+                    <span class="detail-field-label">Quantity</span>
+                    <p>{{ design_request.quantity }}</p>
+                </div>
+
+                <div class="detail-info-item">
+                    <span class="detail-field-label">Expected Budget</span>
+                    <p>₹{{ design_request.budget }}</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Reference Image -->
+        {% if design_request.reference_image %}
+            <div class="detail-section">
+                <h3>Reference Image</h3>
+
+                <div class="reference-image-wrapper">
+                    <img
+                        src="{{ design_request.reference_image.url }}"
+                        alt="Design Reference"
+                        class="design-reference-image"
+                    >
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Special Instructions -->
+        <div class="detail-section">
+            <h3>Special Instructions</h3>
+
+            <div class="detail-description">
+                <p>
+                    {{ design_request.special_instructions|default:"None" }}
+                </p>
+            </div>
+        </div>
+
+        <!-- Administrator Response -->
+        <div class="admin-response-section">
+            <span class="detail-label">STUDIO UPDATE</span>
+            <h3>Administrator Response</h3>
+
+            <p>
+                {{ design_request.admin_response|default:"No response from administrator yet." }}
+            </p>
+        </div>
+
+        <!-- Timeline -->
+        <div class="detail-section request-timeline">
+            <h3>Request Timeline</h3>
+
+            <div class="timeline-item">
+                <span class="timeline-dot"></span>
+                <div>
+                    <strong>Request Submitted</strong>
+                    <p>{{ design_request.created_at|date:"d M Y, h:i A" }}</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-dot timeline-dot-updated"></span>
+                <div>
+                    <strong>Last Updated</strong>
+                    <p>{{ design_request.updated_at|date:"d M Y, h:i A" }}</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="detail-card-footer">
+            <a href="{% url 'design_requests:my_requests' %}"
+               class="back-to-requests-link">
+                ← Back to My Requests
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

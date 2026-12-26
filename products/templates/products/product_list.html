@@ -1,0 +1,283 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Collection | Saree Tassel Studio{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'products/css/product_list.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="royal-products-page">
+
+    <!-- Hero Section -->
+    <section class="products-hero">
+
+        <div class="products-hero-content">
+
+            <span class="products-eyebrow">
+                HANDCRAFTED WITH LOVE
+            </span>
+
+            <h1>
+                Discover Our
+                <span>Exclusive Collection</span>
+            </h1>
+
+            <p>
+                Beautifully handcrafted saree tassels that bring
+                elegance and uniqueness to every saree.
+            </p>
+
+            <a href="#product-collection" class="hero-shop-btn">
+                Explore Collection
+                <span>→</span>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Collection Introduction -->
+    <section class="collection-intro" id="product-collection">
+
+        <span class="collection-label">OUR SIGNATURE DESIGNS</span>
+
+        <h2>Find Your Perfect Tassel</h2>
+
+        <p>
+            Explore our exclusive collection of traditional,
+            bridal and modern handcrafted designs.
+        </p>
+
+    </section>
+
+
+    <!-- Search and Filter -->
+    <section class="product-toolbar">
+
+        <form method="GET" class="product-filter">
+
+            <div class="product-search-box">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search your favourite designs..."
+                    value="{{ search_query|default:'' }}"
+                >
+
+            </div>
+
+
+            <div class="product-category-filter">
+
+                <select name="category">
+
+                    <option value="">All Categories</option>
+
+                    {% for category in categories %}
+
+                        <option
+                            value="{{ category.id }}"
+                            {% if selected_category == category.id|stringformat:"s" %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ category.name }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <button type="submit" class="filter-search-btn">
+                Search
+            </button>
+
+            <a href="{% url 'products:product_list' %}"
+               class="clear-filter-btn">
+                Clear Filters
+            </a>
+
+        </form>
+
+    </section>
+
+
+    <!-- Product Collection -->
+    <section class="products-display">
+
+        <div class="products-section-heading">
+
+            <div>
+                <span>HANDPICKED FOR YOU</span>
+                <h2>Our Collection</h2>
+            </div>
+
+        </div>
+
+
+        <div class="royal-product-grid">
+
+            {% for product in products %}
+
+                <article class="royal-product-card">
+
+                    <!-- Product Image -->
+
+                    <div class="royal-product-image">
+
+                        {% if product.image %}
+
+                            <img
+                                src="{{ product.image.url }}"
+                                alt="{{ product.name }}"
+                            >
+
+                        {% else %}
+
+                            <div class="royal-no-image">
+                                <span>✧</span>
+                                <p>Image Coming Soon</p>
+                            </div>
+
+                        {% endif %}
+
+                        <span class="product-category-badge">
+                            {{ product.category.name }}
+                        </span>
+
+                        <a
+                            href="{% url 'products:product_detail' product.pk %}"
+                            class="quick-view-link"
+                        >
+                            View Details →
+                        </a>
+
+                    </div>
+
+
+                    <!-- Product Information -->
+
+                    <div class="royal-product-info">
+
+                        <p class="royal-product-category">
+                            {{ product.category.name }}
+                        </p>
+
+                        <h3>{{ product.name }}</h3>
+
+                        <p class="royal-product-description">
+                            {{ product.description|truncatewords:15 }}
+                        </p>
+
+
+                        <div class="royal-product-bottom">
+
+                            <div class="royal-product-price">
+                                <span>PRICE</span>
+                                <h4>₹{{ product.price }}</h4>
+                            </div>
+
+
+                            <a
+                                href="{% url 'products:product_detail' product.pk %}"
+                                class="product-details-link"
+                            >
+                                Details
+                            </a>
+
+                        </div>
+
+
+                        <!-- Add to Cart -->
+
+                        <form
+                            method="POST"
+                            action="{% url 'cart:add_to_cart' product.id %}"
+                            class="royal-add-cart-form"
+                        >
+
+                            {% csrf_token %}
+
+                            <input
+                                type="number"
+                                name="quantity"
+                                value="1"
+                                min="1"
+                                required
+                                aria-label="Quantity"
+                            >
+
+                            <button type="submit">
+                                <span>♡</span>
+                                Add to Cart
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="products-empty-state">
+
+                    <span>✧</span>
+
+                    <h3>No Products Found</h3>
+
+                    <p>
+                        We couldn't find any designs matching your search.
+                        Try another search or explore all categories.
+                    </p>
+
+                    <a href="{% url 'products:product_list' %}">
+                        Explore All Products
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- Custom Design CTA -->
+
+    <section class="custom-design-banner">
+
+        <div>
+
+            <span>MADE JUST FOR YOU</span>
+
+            <h2>Have a Unique Design in Mind?</h2>
+
+            <p>
+                Let us create a beautiful custom tassel design
+                that matches your imagination.
+            </p>
+
+        </div>
+
+        <a href="{% url 'design_requests:create_request' %}">
+            Request Custom Design →
+        </a>
+
+    </section>
+
+</section>
+
+{% endblock %}

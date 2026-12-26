@@ -1,0 +1,165 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Checkout | Saree Tassel Studio{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'orders/css/checkout.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="royal-checkout-page">
+
+    <!-- Page Heading -->
+    <div class="checkout-header">
+        <span>ALMOST YOURS</span>
+        <h1>Complete Your <span>Order</span></h1>
+        <p>Just a few more details before your handcrafted treasures reach you.</p>
+    </div>
+
+    <form method="POST" class="royal-checkout-form">
+        {% csrf_token %}
+
+        <div class="checkout-layout">
+
+            <!-- Left: Delivery and Payment -->
+            <div class="checkout-main">
+
+                <!-- Delivery Details -->
+                <div class="checkout-card">
+
+                    <div class="checkout-card-heading">
+                        <span class="checkout-step">01</span>
+                        <div>
+                            <h2>Delivery Information</h2>
+                            <p>Where should we deliver your order?</p>
+                        </div>
+                    </div>
+
+                    <div class="checkout-form-grid">
+
+                        <div class="checkout-field">
+                            {{ form.full_name.label_tag }}
+                            {{ form.full_name }}
+                            {{ form.full_name.errors }}
+                        </div>
+
+                        <div class="checkout-field">
+                            {{ form.phone_number.label_tag }}
+                            {{ form.phone_number }}
+                            {{ form.phone_number.errors }}
+                        </div>
+
+                        <div class="checkout-field full-width">
+                            {{ form.address.label_tag }}
+                            {{ form.address }}
+                            {{ form.address.errors }}
+                        </div>
+
+                        <div class="checkout-field">
+                            {{ form.city.label_tag }}
+                            {{ form.city }}
+                            {{ form.city.errors }}
+                        </div>
+
+                        <div class="checkout-field">
+                            {{ form.state.label_tag }}
+                            {{ form.state }}
+                            {{ form.state.errors }}
+                        </div>
+
+                        <div class="checkout-field">
+                            {{ form.pincode.label_tag }}
+                            {{ form.pincode }}
+                            {{ form.pincode.errors }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Payment Method -->
+                <div class="checkout-card">
+
+                    <div class="checkout-card-heading">
+                        <span class="checkout-step">02</span>
+                        <div>
+                            <h2>Payment Method</h2>
+                            <p>Choose how you would like to pay.</p>
+                        </div>
+                    </div>
+
+                    <div class="checkout-payment-options">
+                        {{ form.payment_method }}
+                        {{ form.payment_method.errors }}
+                    </div>
+
+                </div>
+
+                <a href="{% url 'cart:cart_detail' %}"
+                   class="checkout-back-link">
+                    ← Back to Shopping Cart
+                </a>
+
+            </div>
+
+
+            <!-- Right: Order Summary -->
+            <aside class="checkout-summary-card">
+
+                <div class="checkout-summary-heading">
+                    <span>✧</span>
+                    <h2>Order Summary</h2>
+                </div>
+
+                <p class="checkout-summary-subtitle">
+                    Your selected handcrafted designs
+                </p>
+
+                <div class="checkout-items-list">
+
+                    {% for item in cart_items %}
+
+                        <div class="checkout-product-item">
+
+                            <div class="checkout-product-details">
+                                <h3>{{ item.product.name }}</h3>
+                                <p>Quantity: {{ item.quantity }}</p>
+                            </div>
+
+                            <strong>
+                                ₹{{ item.subtotal|floatformat:2 }}
+                            </strong>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="checkout-total-section">
+                    <span>Total Amount</span>
+                    <strong>₹{{ total_amount|floatformat:2 }}</strong>
+                </div>
+
+                <button type="submit" class="checkout-submit-btn">
+                    Continue to Payment <span>→</span>
+                </button>
+
+                <div class="checkout-security-note">
+                    <span>✧</span>
+                    Secure checkout experience
+                </div>
+
+            </aside>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

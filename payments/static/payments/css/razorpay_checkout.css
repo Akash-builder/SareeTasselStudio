@@ -1,0 +1,271 @@
+
+/* =========================================
+   RAZORPAY CHECKOUT PAGE
+   Saree Tassel Studio
+========================================= */
+
+.payment-page {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    background:
+        radial-gradient(circle at top left, rgba(240, 0, 216, 0.08), transparent 35%),
+        linear-gradient(135deg, #FBF8FF, #F2E9FF);
+}
+
+/* Main payment card */
+
+.payment-container {
+    width: 100%;
+    max-width: 520px;
+    padding: 45px 40px;
+    background: #FFFFFF;
+    border: 1px solid rgba(53, 0, 111, 0.10);
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 18px 55px rgba(53, 0, 111, 0.12);
+    animation: paymentAppear 0.8s ease both;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.payment-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 65px rgba(53, 0, 111, 0.17);
+}
+
+/* Decorative icon */
+
+.payment-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #35006F, #F000D8);
+    color: #FFFFFF;
+    font-size: 30px;
+    border-radius: 50%;
+    box-shadow: 0 8px 22px rgba(240, 0, 216, 0.22);
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+/* Heading */
+
+.payment-subtitle {
+    margin-bottom: 10px;
+    color: #F000D8;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.payment-container h2 {
+    margin-bottom: 12px;
+    color: #35006F;
+    font-size: 29px;
+    font-weight: 800;
+}
+
+.payment-description {
+    margin-bottom: 30px;
+    color: #777080;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Order summary */
+
+.payment-order-card {
+    padding: 25px;
+    margin-bottom: 25px;
+    background: #FBF8FF;
+    border: 1px solid rgba(53, 0, 111, 0.10);
+    border-radius: 16px;
+    text-align: left;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.payment-order-card:hover {
+    border-color: #F000D8;
+    box-shadow: 0 8px 22px rgba(53, 0, 111, 0.07);
+}
+
+.payment-detail,
+.payment-amount {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.payment-detail span,
+.payment-amount span {
+    color: #777080;
+    font-size: 14px;
+}
+
+.payment-detail strong {
+    color: #35006F;
+    font-size: 16px;
+}
+
+.payment-divider {
+    height: 1px;
+    margin: 20px 0;
+    background: rgba(53, 0, 111, 0.12);
+}
+
+.payment-amount strong {
+    color: #35006F;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+/* Security message */
+
+.payment-security {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    padding: 13px;
+    background: rgba(53, 0, 111, 0.045);
+    border-radius: 12px;
+}
+
+.payment-security span {
+    font-size: 19px;
+}
+
+.payment-security p {
+    margin: 0;
+    color: #686071;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Pay button */
+
+.pay-button {
+    width: 100%;
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: linear-gradient(110deg, #35006F, #6500A8, #F000D8);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 9px 22px rgba(53, 0, 111, 0.22);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+}
+
+.pay-button span {
+    font-size: 22px;
+    transition: transform 0.3s ease;
+}
+
+.pay-button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(240, 0, 216, 0.25);
+}
+
+.pay-button:hover:not(:disabled) span {
+    transform: translateX(5px);
+}
+
+.pay-button:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.pay-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Payment status message */
+
+.payment-message {
+    min-height: 22px;
+    margin: 18px 0 0;
+    color: #C62828;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.payment-footer {
+    margin: 22px 0 0;
+    color: #958B9E;
+    font-size: 12px;
+}
+
+/* Animations */
+
+@keyframes paymentAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes iconFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+    .payment-page {
+        padding: 35px 15px;
+    }
+
+    .payment-container {
+        padding: 32px 22px;
+        border-radius: 18px;
+    }
+
+    .payment-container h2 {
+        font-size: 24px;
+    }
+
+    .payment-amount strong {
+        font-size: 22px;
+    }
+
+    .payment-detail,
+    .payment-amount {
+        gap: 10px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .payment-container,
+    .payment-icon,
+    .pay-button,
+    .payment-order-card {
+        animation: none;
+        transition: none;
+    }
+}

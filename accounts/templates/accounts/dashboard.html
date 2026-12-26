@@ -1,0 +1,497 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Dashboard | Saree Tassel Studio{% endblock %}
+
+{% block site_header %}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="luxury-dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar">
+
+        <a href="{% url 'home' %}" class="dashboard-logo">
+            Saree Tassel
+            <span>STUDIO<div class="sidebar-decoration">✦</div></span>
+        </a>
+        
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="sidebar-navigation">
+            <a href="{% url 'customer_dashboard' %}" class="active">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="{% url 'products:product_list' %}">
+                <span>✿</span> Collection
+            </a>
+
+            <a href="#orders">
+                <span>▣</span> My Orders
+            </a>
+
+            <a href="#cart">
+                <span>🛍</span> Shopping Cart
+            </a>
+
+            <a href="#design-requests">
+                <span>✧</span> Custom Designs
+            </a>
+        </nav>
+
+        <p class="sidebar-label account-label">ACCOUNT</p>
+
+        <nav class="sidebar-navigation">
+            <a href="{% url 'customer_profile' %}">
+                <span>♡</span> My Profile
+            </a>
+
+            <a href="{% url 'change_password' %}">
+                <span>⚙</span> Security
+            </a>
+        </nav>
+
+
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-content">
+
+        <!-- TOP BAR -->
+        <header class="dashboard-topbar">
+            <div>
+                <span class="dashboard-eyebrow">YOUR PERSONAL STUDIO</span>
+                <h2>Customer Dashboard</h2>
+            </div>
+
+            <a href="{% url 'customer_profile' %}"
+               class="dashboard-profile-link">
+                ♡ My Profile
+            </a>
+        </header>
+
+
+        <!-- WELCOME BANNER -->
+        <section class="dashboard-hero">
+
+            <div class="dashboard-hero-content">
+                <span class="hero-small-title">
+                    ✦ WELCOME TO YOUR STUDIO ✦
+                </span>
+
+                <h1>
+                    Hello,
+                    {{ request.user.first_name|default:request.user.username }}!
+                </h1>
+
+                <p>
+                    Every saree tells a story.
+                    Discover beautiful handcrafted tassels
+                    and make yours unforgettable.
+                </p>
+
+                <a href="{% url 'products:product_list' %}"
+                   class="hero-button">
+                    Explore Collection →
+                </a>
+            </div>
+
+            <div class="hero-artwork">
+                <span class="hero-art-star">✦</span>
+                <span class="hero-art-text">
+                    Crafted<br>
+                    with Love
+                </span>
+                <span class="hero-art-circle"></span>
+            </div>
+
+        </section>
+
+
+        <!-- OVERVIEW -->
+        <section class="dashboard-overview">
+
+            <div class="dashboard-heading">
+                <span>YOUR ACTIVITY</span>
+                <h2>Studio Overview</h2>
+            </div>
+
+            <div class="overview-grid">
+
+    <!-- ORDERS -->
+    <article class="overview-card">
+        <span class="overview-icon">▣</span>
+        <h3>My Orders</h3>
+
+        <h2 class="dashboard-stat">
+            {{ total_orders }}
+        </h2>
+
+        <p>Total orders placed by you.</p>
+        <a href="#orders">View Orders →</a>
+    </article>
+
+    <!-- CART -->
+    <article class="overview-card">
+        <span class="overview-icon">🛍</span>
+        <h3>Shopping Cart</h3>
+
+        <h2 class="dashboard-stat">
+            {{ cart_item_count }}
+        </h2>
+
+        <p>Items currently in your cart.</p>
+        <a href="#cart">View Cart →</a>
+    </article>
+
+    <!-- DESIGN REQUESTS -->
+    <article class="overview-card">
+        <span class="overview-icon">✧</span>
+        <h3>Custom Designs</h3>
+
+        <h2 class="dashboard-stat">
+            {{ total_design_requests }}
+        </h2>
+
+        <p>Your submitted design requests.</p>
+        <a href="#design-requests">View Requests →</a>
+    </article>
+
+    <!-- PAYMENTS -->
+    
+<section class="dashboard-panel" id="payments">
+
+    <div class="dashboard-heading">
+        <span>SECURE TRANSACTIONS</span>
+        <h2>My Payment History</h2>
+    </div>
+
+    {% if recent_payments %}
+        <div class="dashboard-table-wrapper">
+            <table class="dashboard-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Payment Date</th>
+                        <th>Method</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for payment in recent_payments %}
+                        <tr>
+                            <td>#{{ payment.order.id }}</td>
+                            <td>{{ payment.created_at|date:"d M Y" }}</td>
+                            <td>{{ payment.get_payment_method_display }}</td>
+                            <td>₹{{ payment.amount|floatformat:2 }}</td>
+                            <td>
+                                <span class="order-status status-{{ payment.payment_status|lower }}">
+                                    {{ payment.get_payment_status_display }}
+                                </span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-dashboard-state">
+            <span>♡</span>
+            <h3>No Payments Yet</h3>
+            <p>Your payment transactions will appear here.</p>
+        </div>
+    {% endif %}
+
+</section>
+
+
+</div>
+
+        </section>
+
+
+        <!-- ORDERS -->
+        <!-- RECENT ORDERS -->
+<section class="dashboard-panel" id="orders">
+
+    <div class="dashboard-heading">
+        <span>YOUR PURCHASES</span>
+        <h2>My Recent Orders</h2>
+    </div>
+
+    {% if recent_orders %}
+
+        <div class="dashboard-table-wrapper">
+
+            <table class="dashboard-table">
+
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Order Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for order in recent_orders %}
+
+                        <tr>
+                            <td>#{{ order.id }}</td>
+
+                            <td>
+                                {{ order.created_at|date:"d M Y" }}
+                            </td>
+
+                            <td>
+                                ₹{{ order.total_amount }}
+                            </td>
+
+                            <td>
+                                <span class="order-status status-{{ order.status|lower }}">
+                                    {{ order.get_status_display }}
+                                </span>
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-dashboard-state">
+            <span>▣</span>
+            <h3>No Orders Yet</h3>
+            <p>Your purchases will appear here once you place an order.</p>
+
+            <a href="{% url 'products:product_list' %}">
+                Start Shopping →
+            </a>
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+        <!-- CART -->
+        <!-- SHOPPING CART -->
+<section class="dashboard-panel" id="cart">
+
+    <div class="dashboard-heading">
+        <span>YOUR SELECTIONS</span>
+        <h2>My Shopping Cart</h2>
+    </div>
+
+    {% if cart_items %}
+
+        <div class="dashboard-table-wrapper">
+
+            <table class="dashboard-table">
+
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in cart_items %}
+
+                        <tr>
+                            <td>{{ item.product.name }}</td>
+
+                            <td>
+                                ₹{{ item.product.price }}
+                            </td>
+
+                            <td>
+                                {{ item.quantity }}
+                            </td>
+
+                            <td>
+                                ₹{% widthratio item.product.price 1 item.quantity %}
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="cart-summary">
+
+            <div>
+                <span>Total Items</span>
+                <strong>{{ cart_item_count }}</strong>
+            </div>
+
+            <div>
+                <span>Cart Total</span>
+                <strong>₹{{ cart_total|floatformat:2 }}</strong>
+            </div>
+
+            <a href="{% url 'cart:cart_detail' %}"
+               class="hero-button">
+                Proceed to Cart →
+            </a>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-dashboard-state">
+            <span>🛍</span>
+            <h3>Your Cart Is Empty</h3>
+            <p>Discover beautiful handcrafted saree tassels.</p>
+
+            <a href="{% url 'products:product_list' %}">
+                Browse Collection →
+            </a>
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+        <!-- DESIGN REQUESTS -->
+        
+<section class="dashboard-panel" id="design-requests">
+
+    <div class="dashboard-heading">
+        <span>MADE JUST FOR YOU</span>
+        <h2>My Custom Design Requests</h2>
+    </div>
+
+    {% if recent_design_requests %}
+        <div class="dashboard-table-wrapper">
+            <table class="dashboard-table">
+                <thead>
+                    <tr>
+                        <th>Request</th>
+                        <th>Submitted Date</th>
+                        <th>Quantity</th>
+                        <th>Budget</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for design in recent_design_requests %}
+                        <tr>
+                            <td>{{ design.title }}</td>
+                            <td>{{ design.created_at|date:"d M Y" }}</td>
+                            <td>{{ design.quantity }}</td>
+                            <td>₹{{ design.budget|floatformat:2 }}</td>
+                            <td>
+                                <span class="order-status status-{{ design.status|lower }}">
+                                    {{ design.get_status_display }}
+                                </span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-dashboard-state">
+            <span>✧</span>
+            <h3>No Design Requests Yet</h3>
+            <p>Your custom saree tassel design requests will appear here.</p>
+        </div>
+    {% endif %}
+
+</section>
+
+
+
+        <!-- FEATURED COLLECTION -->
+        
+<section class="dashboard-panel" id="featured-collection">
+
+    <div class="dashboard-heading">
+        <span>HANDCRAFTED WITH LOVE</span>
+        <h2>Featured Collection</h2>
+        <p>Explore our latest saree tassel designs.</p>
+    </div>
+
+    {% if featured_products %}
+        <div class="featured-collection">
+
+            {% for product in featured_products %}
+                <article class="featured-product-card">
+
+                    {% if product.image %}
+                        <img
+                            src="{{ product.image.url }}"
+                            alt="{{ product.name }}"
+                            class="featured-product-image"
+                        >
+                    {% else %}
+                        <div class="featured-product-placeholder">
+                            ✧
+                        </div>
+                    {% endif %}
+
+                    <div class="featured-product-info">
+                        <h3>{{ product.name }}</h3>
+
+                        <p>{{ product.description|truncatewords:15 }}</p>
+
+                        <h4>₹{{ product.price|floatformat:2 }}</h4>
+
+                        <a href="{% url 'products:product_detail' product.pk %}">
+                            View Details →
+                        </a>
+                    </div>
+
+                </article>
+            {% endfor %}
+
+        </div>
+    {% else %}
+        <div class="empty-dashboard-state">
+            <span>♡</span>
+            <h3>No Products Available</h3>
+            <p>Our latest collection will appear here soon.</p>
+        </div>
+    {% endif %}
+
+</section>
+
+
+
+        
+
+    </main>
+
+</div>
+
+{% endblock %}

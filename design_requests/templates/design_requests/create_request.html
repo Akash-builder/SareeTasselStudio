@@ -1,0 +1,75 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Custom Design Request | Saree Tassel Studio{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'design_requests/css/create_request.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="royal-design-page">
+
+    <!-- Page Header -->
+    <div class="design-page-header">
+
+        <span class="design-eyebrow">DESIGNED AROUND YOUR DREAMS</span>
+
+        <h1>Create Your <span>Custom Design</span></h1>
+
+        <p>
+            Share your ideas with us. Our artisans will help bring
+            your dream saree tassel design to life.
+        </p>
+
+    </div>
+
+    <!-- Design Form Card -->
+    <div class="design-form-card">
+
+        <div class="design-form-heading">
+            <span class="design-heading-icon">✧</span>
+            <h2>Tell Us About Your Design</h2>
+            <p>Fill in the details below to submit your request.</p>
+        </div>
+
+        <form method="POST"
+              enctype="multipart/form-data"
+              class="custom-design-form">
+
+            {% csrf_token %}
+
+            <div class="design-form-fields">
+
+                {{ form.as_p }}
+
+            </div>
+
+            <div class="design-form-actions">
+
+                <button type="submit" class="design-submit-btn">
+                    Submit Design Request <span>→</span>
+                </button>
+
+                <a href="{% url 'design_requests:my_requests' %}"
+                   class="design-view-requests-link">
+                    View My Requests
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- Information -->
+    <div class="design-info-note">
+        <span>✧</span>
+        Every custom design is prepared with care and attention to detail.
+    </div>
+
+</section>
+
+{% endblock %}

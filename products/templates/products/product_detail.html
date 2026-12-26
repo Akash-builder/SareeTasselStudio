@@ -1,0 +1,135 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} | Saree Tassel Studio{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'products/css/product_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="royal-detail-page">
+
+    <div class="detail-breadcrumb">
+        <a href="{% url 'products:product_list' %}">Our Collection</a>
+        <span>/</span>
+        <span>{{ product.name }}</span>
+    </div>
+
+    <div class="royal-detail-container">
+
+        <!-- Product Image -->
+        <div class="detail-gallery">
+
+            <div class="detail-main-image">
+
+                {% if product.image %}
+                    <img src="{{ product.image.url }}"
+                         alt="{{ product.name }}">
+                {% else %}
+                    <div class="detail-no-image">
+                        <span>✧</span>
+                        <p>Image Coming Soon</p>
+                    </div>
+                {% endif %}
+
+                <span class="detail-image-label">
+                    HANDCRAFTED DESIGN
+                </span>
+
+            </div>
+
+            <div class="detail-image-caption">
+                <span>✧</span>
+                <p>Made with care, designed with elegance.</p>
+            </div>
+
+        </div>
+
+
+        <!-- Product Information -->
+        <div class="royal-detail-info">
+
+            <span class="detail-eyebrow">
+                SAREE TASSEL STUDIO
+            </span>
+
+            <p class="detail-category">
+                {{ product.category.name }}
+            </p>
+
+            <h1>{{ product.name }}</h1>
+
+            <div class="detail-divider"></div>
+
+            <p class="detail-description">
+                {{ product.description }}
+            </p>
+
+            <div class="detail-price-section">
+                <span>OUR PRICE</span>
+                <h2>₹{{ product.price }}</h2>
+                <p>Inclusive of all applicable charges.</p>
+            </div>
+
+            <div class="detail-availability">
+                <span class="availability-dot {% if not product.is_available %}unavailable{% endif %}"></span>
+
+                {% if product.is_available %}
+                    <span>Available for purchase</span>
+                {% else %}
+                    <span>Currently unavailable</span>
+                {% endif %}
+            </div>
+
+            {% if product.is_available %}
+
+                <form method="POST"
+                      action="{% url 'cart:add_to_cart' product.id %}"
+                      class="detail-cart-form">
+
+                    {% csrf_token %}
+
+                    <label for="quantity">Select Quantity</label>
+
+                    <div class="detail-cart-controls">
+
+                        <input
+                            type="number"
+                            id="quantity"
+                            name="quantity"
+                            value="1"
+                            min="1"
+                            required
+                        >
+
+                        <button type="submit">
+                            <span>♡</span>
+                            Add to Cart
+                        </button>
+
+                    </div>
+
+                </form>
+
+            {% endif %}
+
+            <div class="detail-service-note">
+                <span>✧</span>
+                <p>Thoughtfully handcrafted to add a special touch to your saree.</p>
+            </div>
+
+            <a href="{% url 'products:product_list' %}"
+               class="detail-back-link">
+                ← Back to Our Collection
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

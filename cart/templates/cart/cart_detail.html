@@ -1,0 +1,192 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Shopping Cart | Saree Tassel Studio{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'cart/css/cart.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="royal-cart-page">
+
+    <!-- Page Heading -->
+    <div class="cart-page-header">
+        <span class="cart-eyebrow">YOUR BOUTIQUE SELECTION</span>
+        <h1>My Shopping <span>Cart</span></h1>
+        <p>Review your beautiful selections before placing your order.</p>
+    </div>
+
+    {% if cart_items %}
+
+        <div class="royal-cart-layout">
+
+            <!-- Cart Items -->
+            <div class="cart-items-section">
+
+                <div class="cart-section-heading">
+                    <h2>Your Selected Products</h2>
+                    <span>{{ cart_items|length }} item(s)</span>
+                </div>
+
+                {% for item in cart_items %}
+
+                    <article class="royal-cart-item">
+
+                        <div class="cart-product-image">
+
+                            {% if item.product.image %}
+                                <img src="{{ item.product.image.url }}"
+                                     alt="{{ item.product.name }}">
+                            {% else %}
+                                <div class="cart-no-image">
+                                    <span>✧</span>
+                                    <p>Image Coming Soon</p>
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                        <div class="cart-product-info">
+
+                            <span class="cart-product-category">
+                                {{ item.product.category.name }}
+                            </span>
+
+                            <h3>{{ item.product.name }}</h3>
+
+                            <p class="cart-unit-price">
+                                Unit Price: ₹{{ item.product.price|floatformat:2 }}
+                            </p>
+
+                            <div class="cart-item-actions">
+
+                                <form method="POST"
+                                      action="{% url 'cart:update_cart' item.id %}"
+                                      class="cart-quantity-form">
+
+                                    {% csrf_token %}
+
+                                    <label for="quantity_{{ item.id }}">
+                                        Quantity
+                                    </label>
+
+                                    <div class="cart-quantity-control">
+
+                                        <input
+                                            type="number"
+                                            id="quantity_{{ item.id }}"
+                                            name="quantity"
+                                            value="{{ item.quantity }}"
+                                            min="1"
+                                            required
+                                        >
+
+                                        <button type="submit">
+                                            Update
+                                        </button>
+
+                                    </div>
+
+                                </form>
+
+                                <form method="POST"
+                                      action="{% url 'cart:remove_from_cart' item.id %}"
+                                      class="cart-remove-form">
+
+                                    {% csrf_token %}
+
+                                    <a href="#"
+                                       class="cart-remove-link"
+                                       onclick="event.preventDefault(); this.closest('form').submit();">
+                                        Remove Product
+                                    </a>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                        <div class="cart-item-subtotal">
+                            <span>SUBTOTAL</span>
+                            <h3>₹{{ item.subtotal|floatformat:2 }}</h3>
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+                <a href="{% url 'products:product_list' %}"
+                   class="cart-continue-link">
+                    ← Continue Shopping
+                </a>
+
+            </div>
+
+
+            <!-- Order Summary -->
+            <aside class="royal-cart-summary">
+
+                <div class="cart-summary-heading">
+                    <span>✧</span>
+                    <h2>Order Summary</h2>
+                </div>
+
+                <div class="cart-summary-row">
+                    <span>Selected Items</span>
+                    <span>{{ cart_items|length }}</span>
+                </div>
+
+                <div class="cart-summary-row cart-total-row">
+                    <span>Total Amount</span>
+                    <strong>₹{{ total_price|floatformat:2 }}</strong>
+                </div>
+
+                <p class="cart-summary-note">
+                    Your beautiful handcrafted selection is waiting for you.
+                </p>
+
+                <a href="{% url 'orders:checkout' %}"
+                   class="cart-checkout-btn">
+                    Proceed to Checkout <span>→</span>
+                </a>
+
+                <div class="cart-secure-note">
+                    <span>✧</span>
+                    Secure checkout experience
+                </div>
+
+            </aside>
+
+        </div>
+
+    {% else %}
+
+        <!-- Empty Cart -->
+        <div class="royal-empty-cart">
+
+            <div class="empty-cart-icon">♡</div>
+
+            <span>YOUR CART IS WAITING</span>
+
+            <h2>Your Shopping Cart is Empty</h2>
+
+            <p>
+                Discover our handcrafted saree tassels and find
+                something beautiful for your collection.
+            </p>
+
+            <a href="{% url 'products:product_list' %}">
+                Explore Our Collection →
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

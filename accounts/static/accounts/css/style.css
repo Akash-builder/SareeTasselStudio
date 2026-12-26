@@ -1,0 +1,1117 @@
+
+/* =====================================================
+   SAREE TASSEL STUDIO
+   LUXURY PROFILE DASHBOARD
+   Theme: Deep Purple | Neon Magenta | Gold | White
+===================================================== */
+
+:root {
+    --profile-purple: #35006F;
+    --profile-magenta: #F000D8;
+    --profile-white: #FFFFFF;
+    --profile-gold: #D4AF37;
+    --profile-background: #FBF8FF;
+    --profile-muted: #786D82;
+    --profile-border: #E9DDF5;
+}
+
+/* =====================================================
+   MAIN DASHBOARD LAYOUT
+===================================================== */
+
+.profile-dashboard {
+    display: flex;
+    min-height: 100vh;
+    height: auto;
+    background: var(--profile-background);
+    color: var(--profile-purple);
+    font-family: 'Poppins', sans-serif;
+}
+
+.profile-dashboard .dashboard-sidebar {
+    flex-shrink: 0;
+}
+
+.profile-dashboard .sidebar-navigation a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-dashboard .dashboard-content {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    padding: 35px 42px;
+    overflow: hidden;
+}
+
+/* =====================================================
+   DECORATIVE BACKGROUND
+===================================================== */
+
+.profile-dashboard .dashboard-content::before {
+    content: "";
+    position: absolute;
+    top: 100px;
+    right: -100px;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(
+        circle,
+        rgba(240, 0, 216, 0.10),
+        transparent 70%
+    );
+    border-radius: 50%;
+    pointer-events: none;
+    animation: profileGlow 7s ease-in-out infinite;
+}
+
+.profile-dashboard .dashboard-content::after {
+    content: "✧";
+    position: absolute;
+    top: 230px;
+    right: 55px;
+    color: rgba(212, 175, 55, 0.4);
+    font-size: 75px;
+    pointer-events: none;
+    animation: profileSparkle 5s ease-in-out infinite;
+}
+
+/* =====================================================
+   PROFILE HERO
+===================================================== */
+
+.profile-dashboard .profile-hero {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 30px;
+    border: 1px solid rgba(240, 0, 216, 0.15);
+    box-shadow: 0 10px 30px rgba(53, 0, 111, 0.08);
+    animation: profileSlideUp 0.8s ease both;
+}
+
+.profile-dashboard .profile-hero::after {
+    content: "✧";
+    position: absolute;
+    right: 35px;
+    bottom: 10px;
+    color: var(--profile-gold);
+    font-size: 65px;
+    opacity: 0.5;
+    animation: profileRotate 12s linear infinite;
+}
+
+/* =====================================================
+   PROFILE MAIN CARD
+===================================================== */
+
+.profile-main-panel {
+    position: relative;
+    overflow: hidden;
+    padding: 35px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(53, 0, 111, 0.07);
+    animation: profileSlideUp 1s ease both;
+    transition: box-shadow 0.4s ease;
+}
+
+.profile-main-panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 8%;
+    width: 84%;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--profile-gold),
+        var(--profile-magenta),
+        var(--profile-gold),
+        transparent
+    );
+}
+
+.profile-main-panel:hover {
+    box-shadow: 0 18px 45px rgba(53, 0, 111, 0.13);
+}
+
+/* =====================================================
+   PROFILE HEADER
+===================================================== */
+
+.profile-main-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--profile-border);
+}
+
+.profile-main-identity h2 {
+    color: var(--profile-purple);
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 5px;
+}
+
+.profile-main-identity p {
+    color: var(--profile-muted);
+    margin-bottom: 10px;
+}
+
+.profile-member-label {
+    color: var(--profile-magenta);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* =====================================================
+   GOLDEN ANIMATED PROFILE PICTURE
+===================================================== */
+
+.profile-large-avatar {
+    position: relative;
+    width: 115px;
+    height: 115px;
+    min-width: 115px;
+    border-radius: 50%;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--profile-purple);
+    color: var(--profile-white);
+    font-size: 42px;
+
+    border: 4px solid var(--profile-gold);
+    outline: 3px solid var(--profile-magenta);
+    outline-offset: 5px;
+
+    box-shadow:
+        0 0 15px rgba(212, 175, 55, 0.5),
+        0 0 25px rgba(240, 0, 216, 0.15),
+        0 10px 30px rgba(53, 0, 111, 0.2);
+
+    animation: goldenAvatarFloat 4s ease-in-out infinite;
+    transition: box-shadow 0.4s ease;
+}
+
+.profile-large-avatar .profile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.profile-large-avatar::after {
+    content: "✧";
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: var(--profile-gold);
+    font-size: 24px;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+    pointer-events: none;
+}
+
+.profile-large-avatar:hover {
+    box-shadow:
+        0 0 22px rgba(212, 175, 55, 0.8),
+        0 0 35px rgba(240, 0, 216, 0.35);
+}
+
+/* =====================================================
+   SECTION HEADINGS
+===================================================== */
+
+.profile-section-heading {
+    margin: 30px 0 20px;
+    animation: profileFadeIn 1s ease both;
+}
+
+.profile-section-heading span {
+    display: inline-block;
+    position: relative;
+    color: var(--profile-magenta);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.profile-section-heading span::after {
+    content: "";
+    display: block;
+    width: 35px;
+    height: 2px;
+    margin-top: 6px;
+    background: var(--profile-gold);
+    transition: width 0.4s ease;
+}
+
+.profile-section-heading:hover span::after {
+    width: 75px;
+}
+
+.profile-section-heading h3 {
+    color: var(--profile-purple);
+    font-family: 'Playfair Display', serif;
+    margin-top: 7px;
+}
+
+/* =====================================================
+   FROSTED GLASS INFORMATION CARDS
+===================================================== */
+
+.profile-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.profile-details-grid .detail-item {
+    position: relative;
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 16px;
+    padding: 18px;
+
+    box-shadow:
+        0 8px 25px rgba(53, 0, 111, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease,
+                border-color 0.4s ease,
+                background 0.4s ease;
+
+    animation: profileFadeIn 0.8s ease both;
+}
+
+.profile-details-grid .detail-item span {
+    display: block;
+    color: var(--profile-muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.profile-details-grid .detail-item strong {
+    color: var(--profile-purple);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    transition: color 0.3s ease;
+}
+
+/* Animated bottom border */
+
+.profile-details-grid .detail-item::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        var(--profile-purple),
+        var(--profile-magenta),
+        var(--profile-gold)
+    );
+    transition: width 0.4s ease;
+}
+
+/* Card hover */
+
+.profile-details-grid .detail-item:hover {
+    transform: translateY(-8px) scale(1.02);
+    background: rgba(255, 255, 255, 0.95);
+    border-color: var(--profile-magenta);
+
+    box-shadow:
+        0 15px 35px rgba(53, 0, 111, 0.13),
+        0 0 15px rgba(240, 0, 216, 0.1);
+}
+
+.profile-details-grid .detail-item:hover::after {
+    width: 100%;
+}
+
+.profile-details-grid .detail-item:hover strong {
+    color: var(--profile-magenta);
+}
+
+/* =====================================================
+   PROFILE ACTIONS
+===================================================== */
+
+.profile-dashboard-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.profile-dashboard-actions form {
+    margin: 0;
+}
+
+.profile-dashboard-actions a,
+.profile-logout button {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+}
+
+.profile-dashboard-actions a:hover,
+.profile-logout button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(240, 0, 216, 0.2);
+}
+
+.remove-picture-link {
+    color: var(--profile-magenta);
+    transition: color 0.3s ease;
+}
+
+.remove-picture-link:hover {
+    color: var(--profile-gold);
+    text-decoration: underline;
+}
+
+/* =====================================================
+   LOGOUT SECTION
+===================================================== */
+
+.profile-dashboard .profile-logout {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--profile-border);
+    text-align: right;
+}
+
+.profile-logout button {
+    background: var(--profile-purple);
+    color: var(--profile-white);
+    border: 1px solid var(--profile-magenta);
+    padding: 10px 30px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.profile-logout button:hover {
+    background: var(--profile-magenta);
+    color: var(--profile-white);
+}
+
+/* =====================================================
+   PROFILE FOOTER
+===================================================== */
+
+.profile-dashboard .luxury-dashboard-footer {
+    margin-top: 25px;
+}
+
+/* =====================================================
+   KEYFRAME ANIMATIONS
+===================================================== */
+
+@keyframes profileSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes profileFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes goldenAvatarFloat {
+    0%, 100% {
+        transform: translateY(0);
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+    }
+    50% {
+        transform: translateY(-7px);
+        box-shadow: 0 0 28px rgba(240, 0, 216, 0.6);
+    }
+}
+
+@keyframes profileSparkle {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.8) rotate(0deg);
+    }
+    50% {
+        opacity: 0.9;
+        transform: scale(1.15) rotate(20deg);
+    }
+}
+
+@keyframes profileRotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes profileGlow {
+    0%, 100% {
+        opacity: 0.5;
+        transform: scale(0.9);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .profile-dashboard .dashboard-content {
+        padding: 22px 18px;
+    }
+
+    .profile-main-panel {
+        padding: 22px;
+    }
+
+    .profile-main-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .profile-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-dashboard-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .profile-dashboard-actions a {
+        display: block;
+        text-align: center;
+    }
+
+    .profile-dashboard .profile-logout {
+        text-align: center;
+    }
+
+    .profile-dashboard .dashboard-content::after {
+        right: 15px;
+        font-size: 45px;
+    }
+}
+
+/* =====================================================
+   ACCESSIBILITY - REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .profile-dashboard *,
+    .profile-dashboard *::before,
+    .profile-dashboard *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Account Management Buttons */
+
+.profile-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    width: 100%;
+    margin: 35px auto 20px;
+}
+
+.profile-actions form {
+    margin: 0;
+}
+
+.account-action-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 175px;
+    padding: 12px 22px;
+
+    background: #35006F;
+    color: #FFFFFF;
+
+    border: 1px solid #F000D8;
+    border-radius: 10px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background 0.35s ease,
+        color 0.35s ease,
+        border-color 0.35s ease,
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+/* Same Hover Effect for Every Action */
+
+.account-action-btn:hover {
+    background: #F000D8;
+    color: #FFFFFF;
+    border-color: #D4AF37;
+
+    transform: translateY(-5px) scale(1.03);
+
+    box-shadow: 0 8px 20px rgba(240, 0, 216, 0.35);
+}
+
+/* Keyboard Accessibility */
+
+.account-action-btn:focus-visible {
+    outline: 3px solid #D4AF37;
+    outline-offset: 4px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+    .profile-actions {
+        flex-direction: column;
+    }
+
+    .account-action-btn,
+    .profile-actions form {
+        width: 100%;
+    }
+}
+
+
+/* =====================================
+   EDIT PROFILE PAGE
+===================================== */
+
+.edit-profile-page {
+    min-height: 100vh;
+    background: #FBF8FF;
+}
+
+.edit-profile-wrapper {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 45px 25px;
+    animation: editPageFade 0.8s ease;
+}
+
+/* Page Heading */
+
+.edit-profile-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.edit-profile-heading .eyebrow {
+    color: #F000D8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.edit-profile-heading h1 {
+    color: #35006F;
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+.edit-profile-heading > p:last-child {
+    color: #777;
+    font-size: 14px;
+}
+
+/* Form Card */
+
+.edit-profile-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.92);
+    padding: 35px;
+    border-radius: 20px;
+    border: 1px solid rgba(240, 0, 216, 0.2);
+    box-shadow: 0 12px 35px rgba(53, 0, 111, 0.10);
+    overflow: hidden;
+    transition: box-shadow 0.4s ease;
+}
+
+.edit-profile-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(
+        90deg,
+        #35006F,
+        #F000D8,
+        #D4AF37
+    );
+}
+
+.edit-profile-card:hover {
+    box-shadow: 0 18px 45px rgba(53, 0, 111, 0.16);
+}
+
+/* Card Heading */
+
+.edit-profile-card-header {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.edit-profile-card-header h2 {
+    color: #35006F;
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+}
+
+.edit-profile-card-header p {
+    color: #888;
+    font-size: 13px;
+}
+
+/* Django Form Fields */
+
+.edit-profile-form p {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.edit-profile-form label {
+    color: #35006F;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.edit-profile-form input,
+.edit-profile-form select,
+.edit-profile-form textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #E4D8F0;
+    border-radius: 10px;
+    background: #FBF8FF;
+    color: #35006F;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.edit-profile-form input:focus,
+.edit-profile-form select:focus,
+.edit-profile-form textarea:focus {
+    border-color: #F000D8;
+    box-shadow: 0 0 0 4px rgba(240, 0, 216, 0.10);
+    background: #FFFFFF;
+}
+
+.edit-profile-form input[type="file"] {
+    padding: 10px;
+    cursor: pointer;
+}
+
+.edit-profile-form .helptext {
+    color: #888;
+    font-size: 11px;
+}
+
+.edit-profile-form ul.errorlist {
+    color: #D62828;
+    font-size: 12px;
+    list-style: none;
+    padding: 0;
+}
+
+/* Form Actions */
+
+.edit-profile-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.edit-profile-actions .account-action-btn {
+    min-width: 170px;
+    text-align: center;
+}
+
+.edit-profile-actions button {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Animation */
+
+@keyframes editPageFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+    .edit-profile-wrapper {
+        padding: 30px 15px;
+    }
+
+    .edit-profile-heading h1 {
+        font-size: 28px;
+    }
+
+    .edit-profile-card {
+        padding: 25px 18px;
+    }
+
+    .edit-profile-actions {
+        flex-direction: column;
+    }
+
+    .edit-profile-actions .account-action-btn {
+        width: 100%;
+    }
+}
+
+/* Current Profile Picture Preview */
+
+.current-profile-picture {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 20px 0 30px;
+}
+
+.current-profile-picture label {
+    color: #35006F;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.edit-profile-avatar {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    object-fit: cover;
+    padding: 5px;
+    border: 3px solid #D4AF37;
+    outline: 2px solid #F000D8;
+    outline-offset: 5px;
+    box-shadow: 0 8px 25px rgba(53, 0, 111, 0.2);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.edit-profile-avatar:hover {
+    transform: scale(1.07);
+    box-shadow: 0 12px 30px rgba(240, 0, 216, 0.3);
+}
+
+.no-profile-picture {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    background: #35006F;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    font-size: 12px;
+    border: 3px solid #D4AF37;
+}
+
+
+/* =====================================
+   CHANGE PASSWORD PAGE
+===================================== */
+
+.change-password-page {
+    min-height: 100vh;
+    background: #FBF8FF;
+}
+
+.change-password-wrapper {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 50px 25px;
+    animation: passwordPageFade 0.8s ease;
+}
+
+/* Page Heading */
+
+.change-password-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.change-password-heading .eyebrow {
+    color: #F000D8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.change-password-heading h1 {
+    color: #35006F;
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+.change-password-heading > p:last-child {
+    color: #777;
+    font-size: 14px;
+}
+
+/* Password Card */
+
+.change-password-card {
+    position: relative;
+    background: #FFFFFF;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(240, 0, 216, 0.2);
+    box-shadow: 0 12px 35px rgba(53, 0, 111, 0.10);
+    overflow: hidden;
+    transition: box-shadow 0.4s ease;
+}
+
+.change-password-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(
+        90deg,
+        #35006F,
+        #F000D8,
+        #D4AF37
+    );
+}
+
+.change-password-card:hover {
+    box-shadow: 0 18px 45px rgba(53, 0, 111, 0.16);
+}
+
+/* Card Header */
+
+.password-card-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.password-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #35006F;
+    color: #FFFFFF;
+    border: 2px solid #D4AF37;
+    font-size: 28px;
+    box-shadow: 0 5px 18px rgba(53, 0, 111, 0.2);
+    transition: transform 0.4s ease;
+}
+
+.password-icon:hover {
+    transform: rotate(10deg) scale(1.08);
+}
+
+.password-card-header h2 {
+    color: #35006F;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+}
+
+.password-card-header p {
+    color: #888;
+    font-size: 13px;
+}
+
+/* Password Fields */
+
+.change-password-form p {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.change-password-form label {
+    color: #35006F;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.change-password-form input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #E4D8F0;
+    border-radius: 10px;
+    background: #FBF8FF;
+    color: #35006F;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.change-password-form input:focus {
+    border-color: #F000D8;
+    box-shadow: 0 0 0 4px rgba(240, 0, 216, 0.10);
+    background: #FFFFFF;
+}
+
+.change-password-form .helptext {
+    color: #888;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.change-password-form ul {
+    padding-left: 18px;
+    color: #777;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.change-password-form .errorlist {
+    color: #D62828;
+    font-size: 12px;
+}
+
+/* Form Actions */
+
+.password-form-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.password-form-actions .account-action-btn {
+    min-width: 180px;
+    text-align: center;
+}
+
+.password-form-actions button {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Security Note */
+
+.password-security-note {
+    margin: 25px auto 0;
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+}
+
+/* Animation */
+
+@keyframes passwordPageFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+    .change-password-wrapper {
+        padding: 30px 15px;
+    }
+
+    .change-password-heading h1 {
+        font-size: 28px;
+    }
+
+    .change-password-card {
+        padding: 28px 18px;
+    }
+
+    .password-form-actions {
+        flex-direction: column;
+    }
+
+    .password-form-actions .account-action-btn {
+        width: 100%;
+    }
+}

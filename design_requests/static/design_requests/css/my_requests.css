@@ -1,0 +1,359 @@
+
+/* =========================================
+   MY DESIGN REQUESTS - SAREE TASSEL STUDIO
+========================================= */
+
+.royal-requests-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 55px 25px;
+    color: #35006F;
+}
+
+/* Page Header */
+
+.requests-page-header {
+    text-align: center;
+    margin-bottom: 45px;
+    animation: requestFadeIn 0.8s ease;
+}
+
+.requests-eyebrow {
+    display: inline-block;
+    color: #F000D8;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.requests-page-header h1 {
+    color: #35006F;
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.requests-page-header p {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Requests Grid */
+
+.requests-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* Request Card */
+
+.request-card {
+    background: #FFFFFF;
+    border: 1px solid #eee4f5;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(53, 0, 111, 0.07);
+    animation: requestFadeIn 0.7s ease both;
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.request-card:hover {
+    transform: translateY(-8px);
+    border-color: #F000D8;
+    box-shadow: 0 16px 35px rgba(53, 0, 111, 0.15);
+}
+
+/* Card Top */
+
+.request-card-top {
+    background: #35006F;
+    padding: 17px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.request-label {
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+/* Status Badges */
+
+.request-status {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    background: #FFFFFF;
+    color: #35006F;
+    text-align: center;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-approved {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-rejected {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.status-completed {
+    background: #e5d5ff;
+    color: #35006F;
+}
+
+.status-in-progress {
+    background: #dceeff;
+    color: #075985;
+}
+
+/* Card Body */
+
+.request-card-body {
+    padding: 25px 23px;
+}
+
+.request-card-body h3 {
+    color: #35006F;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0 0 25px;
+    transition: color 0.3s ease;
+}
+
+.request-card:hover .request-card-body h3 {
+    color: #F000D8;
+}
+
+/* Request Information */
+
+.request-info {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.request-info-item {
+    background: #FBF8FF;
+    border: 1px solid #eee4f5;
+    border-radius: 12px;
+    padding: 13px 10px;
+    transition: all 0.3s ease;
+}
+
+.request-info-item:hover {
+    background: #f9e9fc;
+    border-color: #F000D8;
+    transform: translateY(-3px);
+}
+
+.info-label {
+    display: block;
+    color: #888;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.request-info-item strong {
+    display: block;
+    color: #35006F;
+    font-size: 14px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+/* Card Footer */
+
+.request-card-footer {
+    border-top: 1px solid #f0e8f5;
+    padding: 17px 23px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.request-details-link {
+    color: #35006F;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    transition: all 0.3s ease;
+}
+
+.request-details-link span {
+    display: inline-block;
+    margin-left: 5px;
+    transition: transform 0.3s ease;
+}
+
+.request-details-link:hover {
+    color: #F000D8;
+}
+
+.request-details-link:hover span {
+    transform: translateX(6px);
+}
+
+/* Empty State */
+
+.empty-requests {
+    max-width: 650px;
+    margin: 20px auto 35px;
+    padding: 55px 30px;
+    text-align: center;
+    background: #FFFFFF;
+    border: 1px solid #eee4f5;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(53, 0, 111, 0.07);
+    animation: requestFadeIn 0.8s ease;
+}
+
+.empty-request-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px;
+    background: #f9e9fc;
+    color: #F000D8;
+    border-radius: 50%;
+    font-size: 38px;
+    animation: requestFloat 3s ease-in-out infinite;
+}
+
+.empty-requests h2 {
+    color: #35006F;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.empty-requests p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* Buttons and Links */
+
+.empty-request-link,
+.new-request-btn {
+    display: inline-block;
+    padding: 13px 23px;
+    border-radius: 9px;
+    background: #35006F;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    transition: all 0.3s ease;
+}
+
+.empty-request-link:hover,
+.new-request-btn:hover {
+    background: #F000D8;
+    color: #FFFFFF;
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(240, 0, 216, 0.25);
+}
+
+/* Bottom Action */
+
+.requests-bottom-action {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* Animations */
+
+@keyframes requestFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes requestFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    .royal-requests-page {
+        padding: 35px 16px;
+    }
+
+    .requests-page-header h1 {
+        font-size: 28px;
+    }
+
+    .requests-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .request-card-top {
+        padding: 15px;
+    }
+
+    .request-card-body {
+        padding: 20px 15px;
+    }
+
+    .request-info {
+        grid-template-columns: 1fr;
+    }
+
+    .request-info-item {
+        padding: 12px;
+    }
+
+    .empty-requests {
+        padding: 40px 18px;
+    }
+
+    .requests-page-header h1 {
+        font-size: 24px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .royal-requests-page *,
+    .royal-requests-page *::before,
+    .royal-requests-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

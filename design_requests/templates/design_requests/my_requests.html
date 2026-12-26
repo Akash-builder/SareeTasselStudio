@@ -1,0 +1,107 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Design Requests | Saree Tassel Studio{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'design_requests/css/my_requests.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="royal-requests-page">
+
+    <!-- Page Header -->
+    <div class="requests-page-header">
+        <span class="requests-eyebrow">YOUR PERSONAL COLLECTION</span>
+        <h1>My Custom Design Requests</h1>
+        <p>Track your personalized saree tassel designs and their progress.</p>
+    </div>
+
+    {% if design_requests %}
+
+        <div class="requests-grid">
+
+            {% for design in design_requests %}
+
+                <article class="request-card">
+
+                    <div class="request-card-top">
+                        <span class="request-label">CUSTOM DESIGN</span>
+
+                        <span class="request-status status-{{ design.status|lower }}">
+                            {{ design.get_status_display }}
+                        </span>
+                    </div>
+
+                    <div class="request-card-body">
+
+                        <h3>{{ design.title }}</h3>
+
+                        <div class="request-info">
+
+                            <div class="request-info-item">
+                                <span class="info-label">Quantity</span>
+                                <strong>{{ design.quantity }}</strong>
+                            </div>
+
+                            <div class="request-info-item">
+                                <span class="info-label">Budget</span>
+                                <strong>₹{{ design.budget }}</strong>
+                            </div>
+
+                            <div class="request-info-item">
+                                <span class="info-label">Submitted</span>
+                                <strong>{{ design.created_at|date:"d M Y" }}</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="request-card-footer">
+                        <a href="{% url 'design_requests:request_detail' design.id %}"
+                           class="request-details-link">
+                            View Details <span>→</span>
+                        </a>
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-requests">
+
+            <div class="empty-request-icon">✧</div>
+
+            <h2>No Design Requests Yet</h2>
+
+            <p>
+                Your custom design journey starts here.
+                Submit your first request and let us create something beautiful.
+            </p>
+
+            <a href="{% url 'design_requests:create_request' %}"
+               class="empty-request-link">
+                Create Your First Request
+            </a>
+
+        </div>
+
+    {% endif %}
+
+    <div class="requests-bottom-action">
+        <a href="{% url 'design_requests:create_request' %}"
+           class="new-request-btn">
+            + Submit New Design Request
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}

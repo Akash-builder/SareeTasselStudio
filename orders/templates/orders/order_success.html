@@ -1,0 +1,186 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Order Confirmation | Saree Tassel Studio{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'orders/css/order_success.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="royal-success-page">
+
+    <!-- Success Header -->
+    <div class="success-header">
+
+        <div class="success-checkmark">
+            <span>✓</span>
+        </div>
+
+        <span class="success-eyebrow">A BEAUTIFUL CHOICE</span>
+
+        <h1>Thank You for Your <span>Order!</span></h1>
+
+        <p>
+            Your handcrafted selection is now part of your journey.
+            We appreciate your trust in Saree Tassel Studio.
+        </p>
+
+    </div>
+
+    <!-- Order Details Card -->
+    <div class="success-order-card">
+
+        <div class="success-card-heading">
+            <h2>Order Confirmation</h2>
+            <span class="success-order-id">
+                #{{ order.id }}
+            </span>
+        </div>
+
+        <div class="success-details-grid">
+
+            <div class="success-detail-item">
+                <span>CUSTOMER NAME</span>
+                <strong>{{ order.full_name }}</strong>
+            </div>
+
+            <div class="success-detail-item">
+                <span>PHONE NUMBER</span>
+                <strong>{{ order.phone_number }}</strong>
+            </div>
+
+            <div class="success-detail-item">
+                <span>ORDER STATUS</span>
+                <strong class="success-status">
+                    {{ order.get_status_display }}
+                </strong>
+            </div>
+
+            <div class="success-detail-item">
+                <span>TOTAL AMOUNT</span>
+                <strong class="success-amount">
+                    ₹{{ order.total_amount|floatformat:2 }}
+                </strong>
+            </div>
+
+        </div>
+
+        <!-- Payment Information -->
+        <div class="success-section">
+
+            <h3><span>✧</span> Payment Information</h3>
+
+            {% if order.payment %}
+
+                <div class="payment-details-grid">
+
+                    <div>
+                        <span>PAYMENT METHOD</span>
+                        <strong>
+                            {{ order.payment.get_payment_method_display }}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>PAYMENT STATUS</span>
+                        <strong class="payment-status">
+                            {{ order.payment.get_payment_status_display }}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>PAYMENT AMOUNT</span>
+                        <strong>
+                            ₹{{ order.payment.amount|floatformat:2 }}
+                        </strong>
+                    </div>
+
+                </div>
+
+                {% if order.payment.payment_status == 'PENDING' %}
+
+                    <p class="payment-message payment-pending">
+                        Your payment is pending. Please complete or retry payment.
+                    </p>
+
+                {% elif order.payment.payment_status == 'PAID' %}
+
+                    <p class="payment-message payment-paid">
+                        Payment received successfully. Thank you!
+                    </p>
+
+                {% elif order.payment.payment_status == 'FAILED' %}
+
+                    <p class="payment-message payment-failed">
+                        Payment was unsuccessful. Please contact support.
+                    </p>
+
+                {% endif %}
+
+            {% else %}
+
+                <p class="payment-message payment-pending">
+                    Payment information is not available for this order.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Ordered Products -->
+        <div class="success-section">
+
+            <h3><span>✧</span> Ordered Products</h3>
+
+            <div class="success-products-list">
+
+                {% for item in order.items.all %}
+
+                    <div class="success-product-row">
+
+                        <div class="success-product-info">
+                            <strong>{{ item.product_name }}</strong>
+                            <span>
+                                ₹{{ item.price|floatformat:2 }}
+                                × {{ item.quantity }}
+                            </span>
+                        </div>
+
+                        <strong class="success-product-subtotal">
+                            ₹{{ item.subtotal|floatformat:2 }}
+                        </strong>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <!-- Final Total -->
+        <div class="success-total-row">
+            <span>Order Total</span>
+            <strong>₹{{ order.total_amount|floatformat:2 }}</strong>
+        </div>
+
+    </div>
+
+    <!-- Continue Shopping -->
+    <div class="success-footer">
+
+        <p>Thank you for supporting handcrafted elegance.</p>
+
+        <a href="{% url 'products:product_list' %}"
+           class="success-shopping-btn">
+            Continue Shopping <span>→</span>
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
