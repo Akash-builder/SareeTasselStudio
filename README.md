@@ -6,10 +6,6 @@ A Django-powered web application that connects customers with beautiful, handcra
 
 
 
-
-\
-
-
 🌐 **Live Demo:** [https://saree-tassel-studio.onrender.com](https://saree-tassel-studio.onrender.com)
 
 ---
