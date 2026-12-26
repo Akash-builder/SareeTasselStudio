@@ -1,110 +1,79 @@
-# ✨ Saree Tassel Studio
+# 🧵 Saree Tassel Studio
 
-### A Modern E-Commerce & Customization Platform for Handmade Saree Tassels
+### ✨ Bringing Traditional Saree Craftsmanship to Your Fingertips
 
-\<p align="center">
-&#x20; A Django-powered web application that brings traditional saree tassel craftsmanship into the digital world.
-\</p>
+A Django-powered web application that connects customers with beautiful, handcrafted saree tassel designs. Browse products, explore customization options, submit design requests, and manage orders through one platform.
 
-\<p align="center">
-&#x20; \<a href="[https://saree-tassel-studio.onrender.com/](https://saree-tassel-studio.onrender.com/)">🌐 Live Website\</a> •
-&#x20; \<a href="[https://github.com/Akash-builder/SareeTasselStudio](https://github.com/Akash-builder/SareeTasselStudio)">💻 GitHub Repository\</a>
-\</p>
+
+
+
+\
+
+
+🌐 **Live Demo:** [https://saree-tassel-studio.onrender.com](https://saree-tassel-studio.onrender.com)
 
 ---
 
-## 📌 About the Project
+## 🌸 About the Project
 
-**Saree Tassel Studio** is a web-based platform designed to showcase and sell handmade saree tassels while providing customers with a convenient way to explore products and request customized designs.
+Saree Tassel Studio is a service-oriented e-commerce application designed to bring traditional saree tassel craftsmanship into the digital world.
 
-The project aims to transform traditional, home-based saree decoration craftsmanship into a digital business through an easy-to-use online platform.
+The platform allows customers to discover handcrafted tassels, request personalized designs, place orders, and make online payments.
 
-Built using **Python and Django**, the application combines traditional artistry with modern web technologies.
+It also provides administrative functionality to manage products, categories, customers, and orders.
 
 ## 🚀 Key Features
 
-### 👤 User Management
+| Feature                   | Description                                        |
+| ------------------------- | -------------------------------------------------- |
+| 👤 User Authentication    | Registration, login, logout and profile management |
+| 🛍️ Product Catalog       | Browse saree tassels by category                   |
+| 🎨 Custom Design Requests | Submit personalized design requirements            |
+| 🛒 Shopping Cart          | Add, update and manage cart items                  |
+| 📦 Order Management       | Place orders and track order information           |
+| 💳 Online Payments        | Razorpay payment integration                       |
+| 🖼️ Profile Pictures      | Upload and manage profile images                   |
+| ⚙️ Admin Management       | Manage products and business operations            |
 
-- User registration and authentication.
-- Secure login and logout.
-- User profile management.
-- Profile picture upload and removal.
+## 🧰 Technology Stack
 
-### 🛍️ Product Management
+**Backend**
 
-- Browse available saree tassel products.
-- Organize products into categories.
-- View product descriptions and pricing.
-- Manage products through Django Admin.
+- Python
+- Django
 
-### 🛒 Shopping Cart
+**Frontend**
 
-- Add products to the cart.
-- Manage cart items.
-- Review selected products before checkout.
+- HTML5
+- CSS3
+- Django Templates
 
-### 🎨 Custom Design Requests
+**Database**
 
-- Submit customized saree tassel design requests.
-- Provide design preferences and requirements.
-- Manage design requests.
+- SQLite for local development
+- PostgreSQL (Neon) for production
 
-### 📦 Order Management
+**Cloud & Deployment**
 
-- Place product orders.
-- Manage customer orders.
-- Track order-related information.
+- Render
+- Cloudinary
+- WhiteNoise
+- Gunicorn
 
-### 💳 Payment Integration
+**Payment Integration**
 
-- Razorpay payment gateway integration.
-- Payment order creation and processing.
-- Payment status management.
+- Razorpay
 
-### ☁️ Cloud Storage
-
-- Cloudinary integration for media storage.
-- Upload and manage profile pictures and product images.
-
-## 🛠️ Technology Stack
-
-| Category         | Technologies                            |
-| ---------------- | --------------------------------------- |
-| Backend          | Python, Django                          |
-| Frontend         | HTML5, CSS3                             |
-| Database         | SQLite (local), PostgreSQL (production) |
-| Database Hosting | Neon PostgreSQL                         |
-| Payment Gateway  | Razorpay                                |
-| Media Storage    | Cloudinary                              |
-| Web Server       | Gunicorn                                |
-| Static Files     | WhiteNoise                              |
-| Hosting          | Render                                  |
-| Version Control  | Git & GitHub                            |
-
-## 🏗️ Application Architecture
-
-The application follows Django's Model-View-Template (MVT) architecture.
+## 🏗️ Project Structure
 
 ```text
 SareeTasselStudio/
 │
 ├── accounts/
-│   ├── models.py
-│   ├── views.py
-│   ├── forms.py
-│   └── admin.py
-│
 ├── products/
-│   ├── models.py
-│   ├── views.py
-│   └── admin.py
-│
 ├── cart/
-│
 ├── orders/
-│
 ├── payments/
-│
 ├── design_requests/
 │
 ├── config/
@@ -114,39 +83,33 @@ SareeTasselStudio/
 │
 ├── templates/
 ├── static/
-├── media/
-│
-├── manage.py
 ├── requirements.txt
+├── manage.py
 ├── build.sh
 └── README.md
 ```
 
-*Note: This is a high-level representation of the project structure.*
+## ⚙️ Installation and Setup
 
-## ⚙️ Installation & Setup
-
-Follow these steps to run the project locally.
-
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Akash-builder/SareeTasselStudio.git
 ```
 
-### 2. Navigate to the Project Directory
+### 2. Navigate to the project
 
 ```bash
 cd SareeTasselStudio
 ```
 
-### 3. Create a Virtual Environment
+### 3. Create a virtual environment
 
 ```bash
 python -m venv test
 ```
 
-### 4. Activate the Virtual Environment
+### 4. Activate the environment
 
 **Windows:**
 
@@ -154,128 +117,105 @@ python -m venv test
 test\Scripts\activate
 ```
 
-### 5. Install Dependencies
+### 5. Install dependencies
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### 6. Configure Environment Variables
+### 6. Configure environment variables
 
-Create a `.env` file in the project root and configure the required credentials.
+Create a `.env` file in the project root and configure the required settings.
 
 ```env
-SECRET_KEY=your_django_secret_key
+SECRET_KEY=your-secret-key
 DEBUG=True
-
-ALLOWED_HOSTS=127.0.0.1,localhost
-
 DATABASE_URL=
-
-CLOUDINARY_CLOUD_NAME=your_cloud_name
-CLOUDINARY_API_KEY=your_cloudinary_api_key
-CLOUDINARY_API_SECRET=your_cloudinary_api_secret
-
-RAZORPAY_KEY_ID=your_razorpay_key_id
-RAZORPAY_KEY_SECRET=your_razorpay_key_secret
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
 ```
 
-**Important:** Replace the placeholder values with your own credentials. Never upload `.env` or expose secret keys on GitHub.
+Use your own credentials. Never commit `.env` to GitHub.
 
-### 7. Apply Database Migrations
+### 7. Apply migrations
 
 ```bash
-python manage.py makemigrations
 python manage.py migrate
 ```
 
-### 8. Create an Admin Account
+### 8. Create an administrator
 
 ```bash
 python manage.py createsuperuser
 ```
 
-### 9. Run the Development Server
+### 9. Start the development server
 
 ```bash
 python manage.py runserver
 ```
 
-Open the application:
+Open:
 
 ```text
 http://127.0.0.1:8000/
 ```
 
-Django Admin:
-
-```text
-http://127.0.0.1:8000/admin/
-```
-
 ## 🧪 Testing
 
-The project includes automated Django tests.
+Automated tests are included in the project.
 
-Run the complete test suite:
+Run the test suite:
 
 ```bash
 python manage.py test
 ```
 
-The development test suite successfully passed **105 automated tests** during project verification.
+**Latest recorded test result:** 105 tests passed.
 
 ## ☁️ Deployment
 
-The application is deployed using Render.
+The application is deployed using:
 
-| Component             | Platform        |
-| --------------------- | --------------- |
-| Web Application       | Render          |
-| Production Database   | Neon PostgreSQL |
-| Image & Media Storage | Cloudinary      |
-| Payment Gateway       | Razorpay        |
+- **Hosting:** Render
+- **Database:** Neon PostgreSQL
+- **Media Storage:** Cloudinary
+- **Static Files:** WhiteNoise
 
-**Live Application:**
-[https://saree-tassel-studio.onrender.com/](https://saree-tassel-studio.onrender.com/)
+🌐 **Live Application:** [https://saree-tassel-studio.onrender.com](https://saree-tassel-studio.onrender.com)
 
-## 🔐 Security Considerations
+## 🔐 Security
 
-- Sensitive credentials are maintained using environment variables.
-- Production database connections use SSL.
-- Django production security settings are configured.
-- Static files are served using WhiteNoise.
-- Secret configuration files are excluded from version control.
+- Environment-based configuration
+- Password-protected user accounts
+- Secure production settings
+- CSRF protection
+- Secrets excluded from version control
 
 ## 🔮 Future Enhancements
 
-- Customer reviews and product ratings.
-- Wishlist functionality.
-- Advanced product filtering and search.
-- Order tracking dashboard.
-- Email notifications for orders.
-- Enhanced analytics dashboard.
-- Improved mobile responsiveness.
-- Product recommendations.
-
-## 🎯 Project Objective
-
-The primary objective of Saree Tassel Studio is to create a practical digital solution for traditional saree decoration businesses.
-
-It demonstrates how modern web development technologies can support small businesses, simplify product management, and make handmade products accessible to a wider audience.
+- ⭐ Customer reviews and ratings
+- 📊 Sales and order analytics
+- 🔔 Order status notifications
+- ❤️ Wishlist functionality
+- 📱 Improved mobile experience
+- 🎨 Advanced customization options
 
 ## 👨‍💻 Developer
 
 **Akash H Pochagundi**
 
-- GitHub: [Akash-builder](https://github.com/Akash-builder)
+Python | Django | MySQL | PostgreSQL | HTML | CSS
+
+🔗 **GitHub:** [Akash-builder](https://github.com/Akash-builder)
 
 ---
 
-\<p align="center">
-&#x20; Made with ❤️ using Python and Django
-\</p>
+### 💜 Supporting Traditional Craftsmanship
 
-\<p align="center">
-&#x20; \<b>Preserving Tradition. Embracing Technology.\</b>
-\</p>
+Built with passion to connect traditional saree craftsmanship with modern technology.
+
+**If you find this project interesting, consider giving it a ⭐ on GitHub!**
